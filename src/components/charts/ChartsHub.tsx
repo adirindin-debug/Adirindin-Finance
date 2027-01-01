@@ -31,7 +31,6 @@ import {
   bucketsForView,
   flowColor,
   fmtFlowUsd,
-  latestCompleteBucket,
   type EtfFlowsPayload,
 } from "@/lib/etfFlows";
 import type { CommodityTilePayload } from "@/lib/commodities";
@@ -375,23 +374,22 @@ function seasonalityParser(lead: SeasonAsset) {
 
 /**
  * Crypto ETF flows: quarterly net creations from SEC EDGAR.
- * The tile uses the latest complete quarter so a missing fund cannot
- * silently turn the total into a partial sum.
+ * The tile uses the latest filed quarter and says so when a fund is missing,
+ * so a partial sum is never labelled as a complete total.
  */
 function parseEtfFlows(json: unknown): Omit<TileLive, "status"> | null {
   const data = json as EtfFlowsPayload;
   if (!data?.ok || !data.funds?.length) return null;
   const qs = bucketsForView(data, "total", "quarterly");
   if (!qs.length) return null;
-  const complete = latestCompleteBucket(qs);
-  const last = complete ?? qs[qs.length - 1]!;
+  const last = qs[qs.length - 1]!;
   if (last.assets.length < 2) return null;
   const bars = qs.slice(-10);
   const cum = last.cumulativeUsd;
   return {
     headline: fmtFlowUsd(cum),
     headlineColor: flowColor(cum),
-    secondary: `${last.label} · ${fmtFlowUsd(last.netFlowUsd)} · ${last.funds} funds · ${assetListLabel(last.assets)} · SEC EDGAR`,
+    secondary: `${last.label} · ${fmtFlowUsd(last.netFlowUsd)} · ${last.funds} funds · ${assetListLabel(last.assets)}${last.incomplete ? ` · incomplete, missing ${last.missingTickers.join(", ")}` : ""} · SEC EDGAR`,
     secondaryColor: flowColor(last.netFlowUsd),
     miniBars: {
       caption: "Quarterly net creations · funds with SEC figures",

@@ -13,7 +13,6 @@ import {
   flowColor,
   fmtFlowUsd,
   fundsForView,
-  latestCompleteBucket,
   quarterLabel,
   type EtfAgg,
   type EtfBucket,
@@ -202,9 +201,8 @@ export function EtfFlowsPanel() {
   }, [data]);
   const meta = ETF_ASSET_META[view];
   const latest = buckets[buckets.length - 1];
-  const complete = latestCompleteBucket(buckets);
-  const headline = latest?.incomplete && complete ? complete : latest;
-  const totalCum = complete?.cumulativeUsd ?? latest?.cumulativeUsd;
+  const headline = latest;
+  const totalCum = latest?.cumulativeUsd;
   const partialYear = agg === "yearly" && latest && latestQ && !latestQ.endsWith("Q4") && latestQ.startsWith(latest.key);
   const assetsInHeadline = headline?.assets ?? [];
   const totalIsSingleAsset = view === "total" && assetsInHeadline.length < 2;
@@ -257,8 +255,9 @@ export function EtfFlowsPanel() {
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="rounded-xl border border-border bg-card p-4">
               <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">
-                Latest complete {agg === "yearly" ? "year" : "quarter"} net
-                {partialYear && headline === latest ? " (year to date)" : ""}
+                Latest {agg === "yearly" ? "year" : "quarter"} net
+                {partialYear ? " (year to date)" : ""}
+                {headline?.incomplete ? " (incomplete)" : ""}
               </p>
               <p className="mt-1 font-mono text-2xl font-bold" style={{ color: headline ? flowColor(headline.netFlowUsd) : undefined }}>
                 {headline && !totalIsSingleAsset ? fmtFlowUsd(headline.netFlowUsd) : "n/a"}
@@ -267,22 +266,22 @@ export function EtfFlowsPanel() {
                 {headline
                   ? `${headline.label} · ${headline.funds} funds · ${assetListLabel(headline.assets)}`
                   : "n/a"}
-                {latest?.incomplete && complete && latest.key !== complete.key
-                  ? ` · ${latest.label} is incomplete (${latest.missingTickers.join(", ")} missing)`
+                {headline?.incomplete
+                  ? ` · incomplete, missing ${headline.missingTickers.join(", ")}`
                   : ""}
               </p>
             </div>
             <div className="rounded-xl border border-accent/40 bg-accent/5 p-4">
               <p className="text-[10px] font-semibold uppercase tracking-wide text-accent">
-                Total net through last complete {agg === "yearly" ? "year" : "quarter"}
+                Total net through latest {agg === "yearly" ? "year" : "quarter"}
               </p>
               <p className="mt-1 font-mono text-2xl font-bold" style={{ color: totalCum != null ? flowColor(totalCum) : undefined }}>
                 {totalCum != null && !totalIsSingleAsset ? fmtFlowUsd(totalCum) : "n/a"}
               </p>
               <p className="mt-1 text-xs text-muted">
-                {complete
-                  ? `${buckets[0]!.label} to ${complete.label} · creations minus redemptions`
-                  : "No complete period yet"}
+                {latest
+                  ? `${buckets[0]!.label} to ${latest.label} · creations minus redemptions${latest.incomplete ? " · latest period incomplete" : ""}`
+                  : "No period yet"}
               </p>
             </div>
             <div className="rounded-xl border border-border bg-card p-4">

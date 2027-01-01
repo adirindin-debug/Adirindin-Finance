@@ -146,14 +146,6 @@ export function fundsForView(payload: EtfFlowsPayload, view: EtfViewId): EtfFund
   return (payload.funds ?? []).filter((f) => view === "total" || f.asset === view);
 }
 
-/** Latest bucket whose fund set is complete for funds already reporting in this view. */
-export function latestCompleteBucket(buckets: EtfBucket[]): EtfBucket | undefined {
-  for (let i = buckets.length - 1; i >= 0; i--) {
-    if (!buckets[i]!.incomplete) return buckets[i];
-  }
-  return undefined;
-}
-
 export function fmtFlowUsd(n: number, digits = 2): string {
   if (!Number.isFinite(n)) return "n/a";
   const abs = Math.abs(n);
