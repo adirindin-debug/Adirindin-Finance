@@ -179,14 +179,21 @@ export function SeasonalityPanel({ market }: { market: SeasonMarket }) {
 
       {grid && curStat ? (
         <p className="mt-3 text-sm text-foreground/85">
-          {period === "yearly" ? `${grid.current!.year}` : `${curName} ${grid.current!.year}`} so far:{" "}
+          {period === "yearly" ? `${grid.current!.year}` : `${curName} ${grid.current!.year}`}
+          {curCell?.inProgress ? " so far" : ""}:{" "}
           <span
             className="font-mono font-semibold"
             style={{ color: curCell?.ret == null ? undefined : curCell.ret >= 0 ? "#3dcc9a" : "#ef6b6b" }}
           >
             {fmtRet(curCell?.ret)}
           </span>{" "}
-          <span className="text-muted">(in progress{curCell ? `, to ${fmtDate(curCell.endDate)}` : ""})</span>. In past
+          <span className="text-muted">
+            {curCell?.inProgress
+              ? `(in progress${curCell ? `, to ${fmtDate(curCell.endDate)}` : ""})`
+              : curCell
+                ? `(closed ${fmtDate(curCell.endDate)})`
+                : ""}
+          </span>. In past
           years, {period === "yearly" ? "the calendar year" : curName} closed green in{" "}
           <span className="font-mono font-semibold text-foreground">
             {curStat.green} of {curStat.n}
@@ -296,7 +303,11 @@ export function SeasonalityPanel({ market }: { market: SeasonMarket }) {
                   <td colSpan={grid.cols.length + 1} className="pb-1 pt-2">
                     <div className="sticky left-0 w-fit max-w-[calc(100vw-4.5rem)] text-left font-sans text-[11px] text-muted sm:max-w-none">
                       <span className="font-semibold uppercase tracking-wide text-foreground/80">History, not a prediction</span>{" "}
-                      · odds and averages from completed years only ({coverageLabel(grid)}); the {unit} in progress is excluded. Yearly tiles below.
+                      · odds and averages from completed periods only ({coverageLabel(grid)})
+                      {grid.cells.get(cellKey(grid.current?.year ?? 0, grid.current?.col ?? 0))?.inProgress
+                        ? `; the ${unit} in progress is excluded`
+                        : ""}
+                      . Yearly tiles below.
                     </div>
                   </td>
                 </tr>
@@ -430,7 +441,9 @@ export function SeasonalityPanel({ market }: { market: SeasonMarket }) {
           automatically (cached for up to an hour).
         </p>
       </div>
-      <p className="mt-4 border-t border-border pt-3 text-xs text-foreground/80">{SEASON_FOOTER}</p>
+      <p className="mt-4 border-t border-border pt-3 text-xs text-foreground/80">
+        {SEASON_FOOTER} General information only, not financial advice.
+      </p>
     </section>
   );
 }

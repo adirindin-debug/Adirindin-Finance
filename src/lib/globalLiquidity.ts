@@ -183,4 +183,6 @@ export type LiqPayload = {
   stored: boolean;
   storedTo: string | null;
   storedSeries: SeriesId[];
+  /** Present when one or more live FRED fetches failed. */
+  fetchErrors?: string[];
 } & Partial<LiqResult>;

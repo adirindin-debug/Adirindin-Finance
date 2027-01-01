@@ -12,6 +12,7 @@ import {
   eqHoverLine,
   enrich as enrichEquities,
   fmtPct,
+  smoothVolPercentile,
   summarise as summariseEquities,
   type EqPayload,
 } from "@/lib/globalEquities";
@@ -26,12 +27,11 @@ import {
   type SeasonPayload,
 } from "@/lib/seasonality";
 import {
-  ETF_ASSET_META,
-  aggregateFlows,
-  buildTotalSeries,
-  storedCopyTo,
+  assetListLabel,
+  bucketsForView,
   flowColor,
   fmtFlowUsd,
+  latestCompleteBucket,
   type EtfFlowsPayload,
 } from "@/lib/etfFlows";
 import type { CommodityTilePayload } from "@/lib/commodities";
@@ -303,7 +303,7 @@ function parseFactoryMonitor(json: unknown): Omit<TileLive, "status"> | null {
 function parseGlobalEquities(json: unknown): Omit<TileLive, "status"> | null {
   const data = json as EqPayload;
   if (!data?.ok || !data.rows?.length) return null;
-  const pts = enrichEquities(data.rows);
+  const pts = enrichEquities(smoothVolPercentile(data.rows));
   const s = summariseEquities(pts);
   if (!s) return null;
   // Weekly-sampled sparkline over the full URTH history (~14.7 years).
@@ -356,7 +356,12 @@ function seasonalityParser(lead: SeasonAsset) {
     const leanGreen = greenPct >= redPct;
     const topPct = leanGreen ? greenPct : redPct;
     const topWord = leanGreen ? "green" : "red";
-    const soFar = odds.live?.ret != null ? ` · ${short} ${odds.grid.current?.year} so far ${fmtRet(odds.live.ret)}` : "";
+    const soFar =
+      odds.live?.ret != null
+        ? odds.live.inProgress
+          ? ` · ${short} ${odds.grid.current?.year} so far ${fmtRet(odds.live.ret)}`
+          : ` · ${short} ${odds.grid.current?.year} ${fmtRet(odds.live.ret)}`
+        : "";
     return {
       // At-a-glance: whichever side is more common for this month, plus the average return.
       headline: `${topPct}% ${topWord} · avg ${fmtRet(odds.stat.avg)}`,
@@ -369,34 +374,36 @@ function seasonalityParser(lead: SeasonAsset) {
 }
 
 /**
- * Crypto ETF flows — Bitcoin monthly net bars at a glance; detail page has
- * daily/weekly/monthly/quarterly/yearly for BTC/ETH/SOL/ZCSH.
+ * Crypto ETF flows: quarterly net creations from SEC EDGAR.
+ * The tile uses the latest complete quarter so a missing fund cannot
+ * silently turn the total into a partial sum.
  */
 function parseEtfFlows(json: unknown): Omit<TileLive, "status"> | null {
   const data = json as EtfFlowsPayload;
-  if (!data?.ok || !data.assets) return null;
-  const total = buildTotalSeries(data.assets);
-  if (total.status !== "ok" || !total.days.length) return null;
-  const months = aggregateFlows(total.days, "monthly").slice(-12);
-  if (!months.length) return null;
-  const last = months[months.length - 1]!;
+  if (!data?.ok || !data.funds?.length) return null;
+  const qs = bucketsForView(data, "total", "quarterly");
+  if (!qs.length) return null;
+  const complete = latestCompleteBucket(qs);
+  const last = complete ?? qs[qs.length - 1]!;
+  if (last.assets.length < 2) return null;
+  const bars = qs.slice(-10);
   const cum = last.cumulativeUsd;
   return {
     headline: fmtFlowUsd(cum),
     headlineColor: flowColor(cum),
-    secondary: `${last.label} · ${fmtFlowUsd(last.netFlowUsd)} · Total net ${fmtFlowUsd(cum)}`,
+    secondary: `${last.label} · ${fmtFlowUsd(last.netFlowUsd)} · ${last.funds} funds · ${assetListLabel(last.assets)} · SEC EDGAR`,
     secondaryColor: flowColor(last.netFlowUsd),
     miniBars: {
-      caption: "Monthly net flows · Total (all crypto ETFs)",
-      bars: months.map((m) => ({
+      caption: "Quarterly net creations · funds with SEC figures",
+      bars: bars.map((m) => ({
         key: m.key,
-        label: m.label.split(" ")[0]!.slice(0, 3),
+        label: m.label.replace(/^Q(\d) 20(\d\d)$/, "Q$1'$2"),
         v: m.netFlowUsd,
-        title: `${m.label}: ${fmtFlowUsd(m.netFlowUsd)}`,
+        title: `${m.label}: ${fmtFlowUsd(m.netFlowUsd)} · ${m.funds} funds${m.incomplete ? " · incomplete" : ""}`,
       })),
     },
-    isLive: !total.snapshot && !storedCopyTo(data.assets),
-    storedTo: storedCopyTo(data.assets) ?? (total.snapshot ? data.asOf : null),
+    isLive: !data.snapshot,
+    storedTo: data.snapshot ? data.asOf : null,
   };
 }
 
@@ -525,7 +532,7 @@ const CATEGORIES: Category[] = [
         id: "etf-flows",
         href: "/charts/etf-flows",
         title: "Crypto ETF flows",
-        subtitle: "US spot · BTC · ETH · SOL · ZCSH",
+        subtitle: "US spot · BTC · ETH · SOL · quarterly · SEC EDGAR",
         endpoint: "/api/etf-flows",
         parse: parseEtfFlows,
       },

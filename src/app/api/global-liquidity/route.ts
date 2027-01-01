@@ -1,7 +1,12 @@
 /**
- * Global liquidity from public FRED CSVs (Fed H.4.1 / H.10, NY Fed, ECB, Fed H.6).
- * Cached and revalidated about twice a week; any series that can't be fetched falls back to the
- * stored month-end copy in src/data/global-liquidity-snapshot.json and the payload is flagged.
+ * Global liquidity from public FRED series (Fed H.4.1 / H.10, NY Fed, ECB, Fed H.6).
+ *
+ * Live fetch order per series: FRED API if FRED_API_KEY is set, then fredgraph.csv.
+ * The CSV request uses the same User-Agent and Accept headers as the Philly Fed
+ * route, which already succeeds on Vercel. A short timeout was the usual failure:
+ * six series in parallel with a 9s cap fell through to the stored copy.
+ * Any series that still cannot be fetched falls back to the dated snapshot and
+ * the payload is flagged, including the snapshot as-of date.
  */
 import snapshot from "@/data/global-liquidity-snapshot.json";
 import {
@@ -15,21 +20,80 @@ import {
 } from "@/lib/globalLiquidity";
 
 export const runtime = "nodejs";
-/** ~3.5 days: the inputs update weekly. */
-export const revalidate = 302400;
+export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 type Snap = { fetched: string; series: Record<SeriesId, MonthSeries>; lastObs: Record<SeriesId, string> };
 const SNAP = snapshot as unknown as Snap;
 
-async function fetchSeries(id: SeriesId): Promise<{ months: MonthSeries; last: string }> {
-  const res = await fetch(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}`, {
-    next: { revalidate: 302400 },
-    signal: AbortSignal.timeout(9000),
-    headers: { "User-Agent": "Mozilla/5.0 (compatible; AdirindinFinance/1.0)" },
+const UA =
+  "Mozilla/5.0 (compatible; AdirindinFinance/1.0; educational; +https://adirindinfinance.com)";
+const FETCH_MS = 20_000;
+
+function looksLikeCsv(text: string): boolean {
+  const head = text.trimStart();
+  return head.length > 0 && !head.startsWith("<") && /date/i.test(head.slice(0, 80));
+}
+
+async function fetchText(url: string, accept: string): Promise<string> {
+  const res = await fetch(url, {
+    cache: "no-store",
+    signal: AbortSignal.timeout(FETCH_MS),
+    headers: { "User-Agent": UA, Accept: accept },
+    redirect: "follow",
   });
-  if (!res.ok) throw new Error(`${id} HTTP ${res.status}`);
-  const obs = parseFredCsv(await res.text());
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.text();
+}
+
+async function fetchFredApi(id: SeriesId, apiKey: string): Promise<{ months: MonthSeries; last: string }> {
+  const url =
+    `https://api.stlouisfed.org/fred/series/observations?series_id=${encodeURIComponent(id)}` +
+    `&api_key=${encodeURIComponent(apiKey)}&file_type=json`;
+  const text = await fetchText(url, "application/json");
+  const json = JSON.parse(text) as { observations?: Array<{ date: string; value: string }> };
+  const obs: Array<[string, number]> = [];
+  for (const o of json.observations ?? []) {
+    const n = Number(o.value);
+    if (o.date && o.value && o.value !== "." && Number.isFinite(n)) obs.push([o.date, n]);
+  }
+  if (obs.length < 24) throw new Error(`${id} API too short`);
   return { months: toMonthly(obs), last: obs[obs.length - 1]![0] };
+}
+
+async function fetchFredCsv(id: SeriesId): Promise<{ months: MonthSeries; last: string }> {
+  const text = await fetchText(
+    `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${encodeURIComponent(id)}`,
+    "text/csv,text/plain,*/*",
+  );
+  if (!looksLikeCsv(text)) throw new Error(`${id} CSV returned a non-CSV page`);
+  const obs = parseFredCsv(text);
+  return { months: toMonthly(obs), last: obs[obs.length - 1]![0] };
+}
+
+async function fetchSeries(id: SeriesId): Promise<{ months: MonthSeries; last: string }> {
+  const key = process.env.FRED_API_KEY?.trim();
+  const errors: string[] = [];
+  if (key) {
+    try {
+      return await fetchFredApi(id, key);
+    } catch (e) {
+      errors.push(e instanceof Error ? e.message : "API failed");
+    }
+  }
+  try {
+    return await fetchFredCsv(id);
+  } catch (e) {
+    errors.push(e instanceof Error ? e.message : "CSV failed");
+  }
+  // One retry: Vercel cold starts sometimes miss the first FRED response.
+  await new Promise((r) => setTimeout(r, 400));
+  try {
+    return await fetchFredCsv(id);
+  } catch (e) {
+    errors.push(e instanceof Error ? e.message : "CSV retry failed");
+    throw new Error(`${id}: ${errors.join("; ")}`);
+  }
 }
 
 export async function GET() {
@@ -37,6 +101,7 @@ export async function GET() {
   const series = {} as Record<SeriesId, MonthSeries>;
   const lastObs: LiqPayload["lastObs"] = {};
   const storedSeries: SeriesId[] = [];
+  const fetchErrors: string[] = [];
   SERIES_IDS.forEach((id, i) => {
     const r = results[i]!;
     if (r.status === "fulfilled") {
@@ -46,17 +111,41 @@ export async function GET() {
       series[id] = SNAP.series[id];
       lastObs[id] = SNAP.lastObs[id];
       storedSeries.push(id);
+      fetchErrors.push(r.reason instanceof Error ? r.reason.message : `${id} failed`);
     }
   });
   const stored = storedSeries.length > 0;
-  const storedTo = stored ? storedSeries.map((id) => SNAP.lastObs[id]).sort()[0]! : null;
+  const storedTo = stored ? SNAP.fetched.slice(0, 10) : null;
   try {
     const res = computeLiquidity(series);
-    const body: LiqPayload = { ok: true, generated: new Date().toISOString(), lastObs, stored, storedTo, storedSeries, ...res };
-    return Response.json(body);
+    const body: LiqPayload = {
+      ok: true,
+      generated: new Date().toISOString(),
+      lastObs,
+      stored,
+      storedTo,
+      storedSeries,
+      ...(fetchErrors.length ? { fetchErrors } : {}),
+      ...res,
+    };
+    return Response.json(body, {
+      headers: {
+        "Cache-Control": stored
+          ? "public, s-maxage=300, stale-while-revalidate=1800"
+          : "public, s-maxage=21600, stale-while-revalidate=86400",
+      },
+    });
   } catch (e) {
     return Response.json(
-      { ok: false, error: e instanceof Error ? e.message : "compute failed", generated: new Date().toISOString(), lastObs, stored, storedTo, storedSeries } satisfies LiqPayload,
+      {
+        ok: false,
+        error: e instanceof Error ? e.message : "compute failed",
+        generated: new Date().toISOString(),
+        lastObs,
+        stored,
+        storedTo,
+        storedSeries,
+      } satisfies LiqPayload,
       { status: 500 },
     );
   }

@@ -4,7 +4,14 @@ import { writeFileSync } from "fs";
 const IDS = ["WALCL", "WTREGEN", "RRPONTSYD", "ECBASSETSW", "DEXUSEU", "M2SL"];
 const out = { fetched: new Date().toISOString(), series: {}, lastObs: {} };
 for (const id of IDS) {
-  const t = await (await fetch(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}`)).text();
+  const t = await (
+    await fetch(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}`, {
+      headers: {
+        "User-Agent": "Mozilla/5.0 (compatible; AdirindinFinance/1.0; educational; +https://adirindinfinance.com)",
+        Accept: "text/csv,text/plain,*/*",
+      },
+    })
+  ).text();
   const m = new Map();
   let lastD = "";
   for (const line of t.trim().split(/\r?\n/).slice(1)) {

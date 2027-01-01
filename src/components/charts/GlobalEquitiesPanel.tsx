@@ -17,6 +17,7 @@ import {
   fmtDay,
   fmtPct,
   fmtPx,
+  smoothVolPercentile,
   summarise,
   type EqPayload,
   type EqPoint,
@@ -44,8 +45,6 @@ const BOT = { y: 292, h: 165 };
 const H = 485;
 const LINE = "#22d3ee";
 const VIX_COLOR = "#c4b5fd";
-/** Trailing average for the OFR volatility percentile in Smoothed mode (~1 month of sessions). */
-const VOL_SMOOTH = 21;
 const DD_COLOR = "#f87171";
 const LEVEL_COLORS = ["#fbbf24", "#fb923c", "#a78bfa", "#e879f9"];
 
@@ -108,22 +107,7 @@ export function GlobalEquitiesPanel() {
   const all = useMemo(() => {
     if (!data?.ok || !data.rows) return [];
     if (volMode === "raw") return enrich(data.rows);
-    const rows = data.rows.map((r, i, arr) => {
-      if (r[3] == null) return r;
-      let sum = 0;
-      let n = 0;
-      for (let k = Math.max(0, i - VOL_SMOOTH + 1); k <= i; k++) {
-        const v = arr[k]![3];
-        if (v != null) {
-          sum += v;
-          n++;
-        }
-      }
-      const out = [...r] as typeof r;
-      out[3] = n ? Math.round((sum / n) * 10) / 10 : null;
-      return out;
-    });
-    return enrich(rows);
+    return enrich(smoothVolPercentile(data.rows));
   }, [data, volMode]);
   const summary = useMemo(() => summarise(all), [all]);
 

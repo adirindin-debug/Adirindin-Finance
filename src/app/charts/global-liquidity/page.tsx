@@ -14,6 +14,7 @@ export default function GlobalLiquidityPage() {
       <h1 className="text-3xl font-semibold tracking-tight text-foreground">Global liquidity</h1>
       <p className="mt-3 max-w-2xl text-sm text-muted">
         How much money the big central banks are putting into the system, and whether it is growing or shrinking.
+        Figures come from FRED. General information only, not financial advice.
       </p>
       <div className="mt-6">
         <GlobalLiquidityPanel />
