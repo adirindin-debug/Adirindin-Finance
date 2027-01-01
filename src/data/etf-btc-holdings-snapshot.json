@@ -1,0 +1,479 @@
+{
+  "_note": "US spot bitcoin ETF bitcoin quantities from SEC Form 10-Q and 10-K filings, or XBRL CryptoAssetNumberOfUnits where the filing reports that fact. Quarterly, not daily. Funds whose filings did not yield a clear quantity are omitted. Educational only. NFA.",
+  "built": "2027-01-01T04:27:08.911656+00:00",
+  "source": "SEC EDGAR Form 10-Q and 10-K",
+  "omitted": [
+    {
+      "ticker": "ARKB",
+      "reason": "Latest 10-Q did not yield a clear bitcoin quantity with the parsers used."
+    },
+    {
+      "ticker": "HODL",
+      "reason": "Latest 10-Q did not yield a clear bitcoin quantity with the parsers used."
+    },
+    {
+      "ticker": "BRRR",
+      "reason": "Latest 10-Q did not yield a clear bitcoin quantity with the parsers used."
+    },
+    {
+      "ticker": "BTCO",
+      "reason": "Latest 10-Q did not yield a clear bitcoin quantity with the parsers used."
+    },
+    {
+      "ticker": "BTCW",
+      "reason": "Latest 10-Q did not yield a clear bitcoin quantity with the parsers used."
+    }
+  ],
+  "funds": [
+    {
+      "ticker": "IBIT",
+      "cik": "0001980994",
+      "name": "iShares Bitcoin Trust ETF",
+      "kind": "xbrl",
+      "points": [
+        {
+          "asOf": "2024-12-31",
+          "btc": 551918,
+          "filed": "2026-11-06",
+          "form": "10-Q",
+          "accession": "0001437749-26-035539",
+          "url": "https://www.sec.gov/Archives/edgar/data/1980994/000143774926035539/0001437749-26-035539-index.html"
+        },
+        {
+          "asOf": "2025-03-31",
+          "btc": 576038,
+          "filed": "2026-08-06",
+          "form": "10-Q",
+          "accession": "0001437749-26-026004",
+          "url": "https://www.sec.gov/Archives/edgar/data/1980994/000143774926026004/0001437749-26-026004-index.html"
+        },
+        {
+          "asOf": "2025-06-30",
+          "btc": 696875,
+          "filed": "2026-11-06",
+          "form": "10-Q",
+          "accession": "0001437749-26-035539",
+          "url": "https://www.sec.gov/Archives/edgar/data/1980994/000143774926035539/0001437749-26-035539-index.html"
+        },
+        {
+          "asOf": "2025-09-30",
+          "btc": 770011,
+          "filed": "2026-11-06",
+          "form": "10-Q",
+          "accession": "0001437749-26-035539",
+          "url": "https://www.sec.gov/Archives/edgar/data/1980994/000143774926035539/0001437749-26-035539-index.html"
+        },
+        {
+          "asOf": "2025-12-31",
+          "btc": 770792,
+          "filed": "2026-11-06",
+          "form": "10-Q",
+          "accession": "0001437749-26-035539",
+          "url": "https://www.sec.gov/Archives/edgar/data/1980994/000143774926035539/0001437749-26-035539-index.html"
+        },
+        {
+          "asOf": "2026-03-31",
+          "btc": 783744,
+          "filed": "2026-08-06",
+          "form": "10-Q",
+          "accession": "0001437749-26-026004",
+          "url": "https://www.sec.gov/Archives/edgar/data/1980994/000143774926026004/0001437749-26-026004-index.html"
+        },
+        {
+          "asOf": "2026-06-30",
+          "btc": 734261,
+          "filed": "2026-11-06",
+          "form": "10-Q",
+          "accession": "0001437749-26-035539",
+          "url": "https://www.sec.gov/Archives/edgar/data/1980994/000143774926035539/0001437749-26-035539-index.html"
+        },
+        {
+          "asOf": "2026-09-30",
+          "btc": 801033,
+          "filed": "2026-11-06",
+          "form": "10-Q",
+          "accession": "0001437749-26-035539",
+          "url": "https://www.sec.gov/Archives/edgar/data/1980994/000143774926035539/0001437749-26-035539-index.html"
+        }
+      ]
+    },
+    {
+      "ticker": "FBTC",
+      "cik": "0001852317",
+      "name": "Fidelity Wise Origin Bitcoin Fund",
+      "kind": "mda-quantity",
+      "points": [
+        {
+          "asOf": "2024-03-31",
+          "btc": 144704.48094252,
+          "filed": "2024-05-09",
+          "form": "10-Q",
+          "accession": "0000950170-24-056545",
+          "url": "https://www.sec.gov/Archives/edgar/data/1852317/000095017024056545/ck0001852317-20240331.htm"
+        },
+        {
+          "asOf": "2024-06-30",
+          "btc": 167462.80769789,
+          "filed": "2024-08-09",
+          "form": "10-Q",
+          "accession": "0000950170-24-094562",
+          "url": "https://www.sec.gov/Archives/edgar/data/1852317/000095017024094562/ck0001852317-20240630.htm"
+        },
+        {
+          "asOf": "2024-09-30",
+          "btc": 180344.623819,
+          "filed": "2024-11-13",
+          "form": "10-Q",
+          "accession": "0000950170-24-126256",
+          "url": "https://www.sec.gov/Archives/edgar/data/1852317/000095017024126256/ck0001852317-20240930.htm"
+        },
+        {
+          "asOf": "2024-12-31",
+          "btc": 201556.08413894,
+          "filed": "2025-03-14",
+          "form": "10-K",
+          "accession": "0000950170-25-039452",
+          "url": "https://www.sec.gov/Archives/edgar/data/1852317/000095017025039452/ck0001852317-20241231.htm"
+        },
+        {
+          "asOf": "2025-03-31",
+          "btc": 196932.77464322,
+          "filed": "2025-05-09",
+          "form": "10-Q",
+          "accession": "0000950170-25-067926",
+          "url": "https://www.sec.gov/Archives/edgar/data/1852317/000095017025067926/ck0001852317-20250331.htm"
+        },
+        {
+          "asOf": "2025-06-30",
+          "btc": 201347.0,
+          "filed": "2025-08-08",
+          "form": "10-Q",
+          "accession": "0000950170-25-105585",
+          "url": "https://www.sec.gov/Archives/edgar/data/1852317/000095017025105585/ck0001852317-20250630.htm"
+        },
+        {
+          "asOf": "2025-09-30",
+          "btc": 203794.0,
+          "filed": "2025-11-07",
+          "form": "10-Q",
+          "accession": "0001193125-25-271721",
+          "url": "https://www.sec.gov/Archives/edgar/data/1852317/000119312525271721/ck0001852317-20250930.htm"
+        },
+        {
+          "asOf": "2025-12-31",
+          "btc": 201684.0,
+          "filed": "2026-02-25",
+          "form": "10-K",
+          "accession": "0001193125-26-071484",
+          "url": "https://www.sec.gov/Archives/edgar/data/1852317/000119312526071484/ck0001852317-20251231.htm"
+        },
+        {
+          "asOf": "2026-03-31",
+          "btc": 188144.0,
+          "filed": "2026-05-06",
+          "form": "10-Q",
+          "accession": "0001193125-26-208428",
+          "url": "https://www.sec.gov/Archives/edgar/data/1852317/000119312526208428/ck0001852317-20260331.htm"
+        },
+        {
+          "asOf": "2026-06-30",
+          "btc": 174383.0,
+          "filed": "2026-08-06",
+          "form": "10-Q",
+          "accession": "0001193125-26-337679",
+          "url": "https://www.sec.gov/Archives/edgar/data/1852317/000119312526337679/ck0001852317-20260630.htm"
+        },
+        {
+          "asOf": "2026-09-30",
+          "btc": 183167.0,
+          "filed": "2026-11-06",
+          "form": "10-Q",
+          "accession": "0001193125-26-451451",
+          "url": "https://www.sec.gov/Archives/edgar/data/1852317/000119312526451451/ck0001852317-20260930.htm"
+        }
+      ]
+    },
+    {
+      "ticker": "GBTC",
+      "cik": "0001588489",
+      "name": "Grayscale Bitcoin Trust ETF",
+      "kind": "schedule",
+      "points": [
+        {
+          "asOf": "2023-12-31",
+          "btc": 619525.9291702,
+          "filed": "2024-02-23",
+          "form": "10-K",
+          "accession": "0001193125-24-043678",
+          "url": "https://www.sec.gov/Archives/edgar/data/1588489/000119312524043678/d736998d10k.htm"
+        },
+        {
+          "asOf": "2024-03-31",
+          "btc": 335932.810468,
+          "filed": "2024-05-03",
+          "form": "10-Q",
+          "accession": "0001193125-24-130893",
+          "url": "https://www.sec.gov/Archives/edgar/data/1588489/000119312524130893/d817613d10q.htm"
+        },
+        {
+          "asOf": "2024-06-30",
+          "btc": 275734.98616801,
+          "filed": "2024-08-02",
+          "form": "10-Q",
+          "accession": "0000950170-24-089612",
+          "url": "https://www.sec.gov/Archives/edgar/data/1588489/000095017024089612/gbtc-20240630.htm"
+        },
+        {
+          "asOf": "2024-09-30",
+          "btc": 221191.32658883,
+          "filed": "2024-11-01",
+          "form": "10-Q",
+          "accession": "0000950170-24-120125",
+          "url": "https://www.sec.gov/Archives/edgar/data/1588489/000095017024120125/gbtc-20240930.htm"
+        },
+        {
+          "asOf": "2024-12-31",
+          "btc": 205398.85921873,
+          "filed": "2025-02-28",
+          "form": "10-K",
+          "accession": "0000950170-25-029408",
+          "url": "https://www.sec.gov/Archives/edgar/data/1588489/000095017025029408/gbtc-20241231.htm"
+        },
+        {
+          "asOf": "2025-03-31",
+          "btc": 193442.23018809,
+          "filed": "2025-05-02",
+          "form": "10-Q",
+          "accession": "0000950170-25-062731",
+          "url": "https://www.sec.gov/Archives/edgar/data/1588489/000095017025062731/gbtc-20250331.htm"
+        },
+        {
+          "asOf": "2025-06-30",
+          "btc": 185098.71230544,
+          "filed": "2025-08-01",
+          "form": "10-Q",
+          "accession": "0000950170-25-101400",
+          "url": "https://www.sec.gov/Archives/edgar/data/1588489/000095017025101400/gbtc-20250630.htm"
+        },
+        {
+          "asOf": "2025-09-30",
+          "btc": 176564.29142426,
+          "filed": "2025-11-05",
+          "form": "10-Q",
+          "accession": "0001193125-25-266861",
+          "url": "https://www.sec.gov/Archives/edgar/data/1588489/000119312525266861/gbtc-20250930.htm"
+        },
+        {
+          "asOf": "2025-12-31",
+          "btc": 165591.49612215,
+          "filed": "2026-02-25",
+          "form": "10-K",
+          "accession": "0001193125-26-071956",
+          "url": "https://www.sec.gov/Archives/edgar/data/1588489/000119312526071956/gbtc-20251231.htm"
+        },
+        {
+          "asOf": "2026-03-31",
+          "btc": 154703.84755988,
+          "filed": "2026-05-05",
+          "form": "10-Q",
+          "accession": "0001193125-26-206329",
+          "url": "https://www.sec.gov/Archives/edgar/data/1588489/000119312526206329/gbtc-20260331.htm"
+        },
+        {
+          "asOf": "2026-06-30",
+          "btc": 138505.75680424,
+          "filed": "2026-08-04",
+          "form": "10-Q",
+          "accession": "0001588489-26-000005",
+          "url": "https://www.sec.gov/Archives/edgar/data/1588489/000158848926000005/gbtc-20260630.htm"
+        },
+        {
+          "asOf": "2026-09-30",
+          "btc": 126987.94242991,
+          "filed": "2026-11-05",
+          "form": "10-Q",
+          "accession": "0001588489-26-000007",
+          "url": "https://www.sec.gov/Archives/edgar/data/1588489/000158848926000007/gbtc-20260930.htm"
+        }
+      ]
+    },
+    {
+      "ticker": "BTC",
+      "cik": "0002015034",
+      "name": "Grayscale Bitcoin Mini Trust ETF",
+      "kind": "schedule",
+      "points": [
+        {
+          "asOf": "2024-09-30",
+          "btc": 33752.36277471,
+          "filed": "2024-11-01",
+          "form": "10-Q",
+          "accession": "0000950170-24-120123",
+          "url": "https://www.sec.gov/Archives/edgar/data/2015034/000095017024120123/btc-20240930.htm"
+        },
+        {
+          "asOf": "2024-12-31",
+          "btc": 38012.91129948,
+          "filed": "2025-02-28",
+          "form": "10-K",
+          "accession": "0000950170-25-029405",
+          "url": "https://www.sec.gov/Archives/edgar/data/2015034/000095017025029405/btc-20241231.htm"
+        },
+        {
+          "asOf": "2025-03-31",
+          "btc": 40595.02889855,
+          "filed": "2025-05-02",
+          "form": "10-Q",
+          "accession": "0000950170-25-062727",
+          "url": "https://www.sec.gov/Archives/edgar/data/2015034/000095017025062727/btc-20250331.htm"
+        },
+        {
+          "asOf": "2025-06-30",
+          "btc": 44025.35564432,
+          "filed": "2025-08-01",
+          "form": "10-Q",
+          "accession": "0000950170-25-101399",
+          "url": "https://www.sec.gov/Archives/edgar/data/2015034/000095017025101399/btc-20250630.htm"
+        },
+        {
+          "asOf": "2025-09-30",
+          "btc": 47736.24179635,
+          "filed": "2025-11-05",
+          "form": "10-Q",
+          "accession": "0001193125-25-266856",
+          "url": "https://www.sec.gov/Archives/edgar/data/2015034/000119312525266856/btc-20250930.htm"
+        },
+        {
+          "asOf": "2025-12-31",
+          "btc": 48474.93659149,
+          "filed": "2026-02-25",
+          "form": "10-K",
+          "accession": "0001193125-26-071952",
+          "url": "https://www.sec.gov/Archives/edgar/data/2015034/000119312526071952/btc-20251231.htm"
+        },
+        {
+          "asOf": "2026-03-31",
+          "btc": 51673.03186729,
+          "filed": "2026-05-05",
+          "form": "10-Q",
+          "accession": "0001193125-26-206324",
+          "url": "https://www.sec.gov/Archives/edgar/data/2015034/000119312526206324/btc-20260331.htm"
+        },
+        {
+          "asOf": "2026-06-30",
+          "btc": 54280.40050138,
+          "filed": "2026-08-04",
+          "form": "10-Q",
+          "accession": "0002015034-26-000008",
+          "url": "https://www.sec.gov/Archives/edgar/data/2015034/000201503426000008/btc-20260630.htm"
+        },
+        {
+          "asOf": "2026-09-30",
+          "btc": 63087.3389392,
+          "filed": "2026-11-05",
+          "form": "10-Q",
+          "accession": "0002015034-26-000010",
+          "url": "https://www.sec.gov/Archives/edgar/data/2015034/000201503426000010/btc-20260930.htm"
+        }
+      ]
+    },
+    {
+      "ticker": "BITB",
+      "cik": "0001763415",
+      "name": "Bitwise Bitcoin ETF",
+      "kind": "ending",
+      "points": [
+        {
+          "asOf": "2025-03-31",
+          "btc": 38003.768,
+          "filed": "2025-05-12",
+          "form": "10-Q",
+          "accession": "0000950170-25-068780",
+          "url": "https://www.sec.gov/Archives/edgar/data/1763415/000095017025068780/bitb-20250331.htm"
+        },
+        {
+          "asOf": "2025-06-30",
+          "btc": 39518.9512,
+          "filed": "2025-08-07",
+          "form": "10-Q",
+          "accession": "0001193125-25-175490",
+          "url": "https://www.sec.gov/Archives/edgar/data/1763415/000119312525175490/bitb-20250630.htm"
+        },
+        {
+          "asOf": "2025-09-30",
+          "btc": 41086.7391,
+          "filed": "2025-11-10",
+          "form": "10-Q",
+          "accession": "0001193125-25-274482",
+          "url": "https://www.sec.gov/Archives/edgar/data/1763415/000119312525274482/bitb-20250930.htm"
+        },
+        {
+          "asOf": "2025-12-31",
+          "btc": 38468.0468,
+          "filed": "2026-03-02",
+          "form": "10-K",
+          "accession": "0001193125-26-085335",
+          "url": "https://www.sec.gov/Archives/edgar/data/1763415/000119312526085335/bitb-20251231.htm"
+        },
+        {
+          "asOf": "2026-03-31",
+          "btc": 37600.7094,
+          "filed": "2026-05-06",
+          "form": "10-Q",
+          "accession": "0001193125-26-209293",
+          "url": "https://www.sec.gov/Archives/edgar/data/1763415/000119312526209293/bitb-20260331.htm"
+        },
+        {
+          "asOf": "2026-06-30",
+          "btc": 36207.6919,
+          "filed": "2026-08-07",
+          "form": "10-Q",
+          "accession": "0001193125-26-340183",
+          "url": "https://www.sec.gov/Archives/edgar/data/1763415/000119312526340183/bitb-20260630.htm"
+        },
+        {
+          "asOf": "2026-09-30",
+          "btc": 37926.1475,
+          "filed": "2026-11-06",
+          "form": "10-Q",
+          "accession": "0001193125-26-451777",
+          "url": "https://www.sec.gov/Archives/edgar/data/1763415/000119312526451777/bitb-20260930.htm"
+        }
+      ]
+    }
+  ],
+  "latestOnly": [
+    {
+      "ticker": "EZBC",
+      "cik": "0001992870",
+      "name": "Franklin Bitcoin ETF",
+      "kind": "xbrl",
+      "points": [
+        {
+          "asOf": "2026-03-31",
+          "btc": 6302.8336,
+          "filed": "2026-11-13",
+          "form": "10-Q",
+          "accession": "0001140361-26-043701",
+          "url": "https://www.sec.gov/Archives/edgar/data/1992870/000114036126043701/0001140361-26-043701-index.html"
+        },
+        {
+          "asOf": "2026-06-30",
+          "btc": 5664.0163,
+          "filed": "2026-08-14",
+          "form": "10-Q",
+          "accession": "0001140361-26-033208",
+          "url": "https://www.sec.gov/Archives/edgar/data/1992870/000114036126033208/0001140361-26-033208-index.html"
+        },
+        {
+          "asOf": "2026-09-30",
+          "btc": 5603.608,
+          "filed": "2026-11-13",
+          "form": "10-Q",
+          "accession": "0001140361-26-043701",
+          "url": "https://www.sec.gov/Archives/edgar/data/1992870/000114036126043701/0001140361-26-043701-index.html"
+        }
+      ]
+    }
+  ]
+}

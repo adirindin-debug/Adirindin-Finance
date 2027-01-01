@@ -1,0 +1,887 @@
+{
+  "_note": "Strategy aggregate bitcoin holdings parsed from SEC Form 8-K filings. Each point cites the filing. Educational only. NFA.",
+  "built": "2027-01-01T04:26:52.999035+00:00",
+  "source": "SEC EDGAR, Strategy Inc CIK 0001050446 Form 8-K",
+  "points": [
+    {
+      "filed": "2024-09-13",
+      "asOf": "2024-09-12",
+      "btc": 244800,
+      "method": "aggregate sentence",
+      "accession": "0001193125-24-218462",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312524218462/d808510d8k.htm"
+    },
+    {
+      "filed": "2024-09-20",
+      "asOf": "2024-09-19",
+      "btc": 252220,
+      "method": "aggregate sentence",
+      "accession": "0001193125-24-222498",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312524222498/d822569d8k.htm"
+    },
+    {
+      "filed": "2024-11-12",
+      "asOf": "2024-11-10",
+      "btc": 279420,
+      "method": "aggregate sentence",
+      "accession": "0001193125-24-255184",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312524255184/d908568d8k.htm"
+    },
+    {
+      "filed": "2024-11-18",
+      "asOf": "2024-11-17",
+      "btc": 331200,
+      "method": "aggregate sentence",
+      "accession": "0001193125-24-260452",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312524260452/d828461d8k.htm"
+    },
+    {
+      "filed": "2024-11-25",
+      "asOf": "2024-11-24",
+      "btc": 386700,
+      "method": "aggregate sentence",
+      "accession": "0001193125-24-264733",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312524264733/d844494d8k.htm"
+    },
+    {
+      "filed": "2024-12-02",
+      "asOf": "2024-12-01",
+      "btc": 402100,
+      "method": "aggregate sentence",
+      "accession": "0001193125-24-268429",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312524268429/d898104d8k.htm"
+    },
+    {
+      "filed": "2024-12-09",
+      "asOf": "2024-12-08",
+      "btc": 423650,
+      "method": "aggregate sentence",
+      "accession": "0001193125-24-272923",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312524272923/d873652d8k.htm"
+    },
+    {
+      "filed": "2024-12-16",
+      "asOf": "2024-12-15",
+      "btc": 439000,
+      "method": "aggregate sentence",
+      "accession": "0001193125-24-279044",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312524279044/d843539d8k.htm"
+    },
+    {
+      "filed": "2024-12-23",
+      "asOf": "2024-12-22",
+      "btc": 444262,
+      "method": "aggregate sentence",
+      "accession": "0001193125-24-283686",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312524283686/d892375d8k.htm"
+    },
+    {
+      "filed": "2024-12-30",
+      "asOf": "2024-12-29",
+      "btc": 446400,
+      "method": "aggregate sentence",
+      "accession": "0001193125-24-286217",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312524286217/d896561d8k.htm"
+    },
+    {
+      "filed": "2025-01-06",
+      "asOf": "2025-01-05",
+      "btc": 447470,
+      "method": "aggregate sentence",
+      "accession": "0001193125-25-001854",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525001854/d878544d8k.htm"
+    },
+    {
+      "filed": "2025-01-13",
+      "asOf": "2025-01-12",
+      "btc": 450000,
+      "method": "aggregate sentence",
+      "accession": "0001193125-25-005000",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525005000/d884652d8k.htm"
+    },
+    {
+      "filed": "2025-01-21",
+      "asOf": "2025-01-20",
+      "btc": 461000,
+      "method": "aggregate sentence",
+      "accession": "0001193125-25-009102",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525009102/d853769d8k.htm"
+    },
+    {
+      "filed": "2025-01-27",
+      "asOf": "2025-01-26",
+      "btc": 471107,
+      "method": "aggregate sentence",
+      "accession": "0001193125-25-012671",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525012671/d923383d8k.htm"
+    },
+    {
+      "filed": "2025-02-03",
+      "asOf": "2025-02-02",
+      "btc": 471107,
+      "method": "aggregate sentence",
+      "accession": "0001193125-25-018889",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525018889/d752096d8k.htm"
+    },
+    {
+      "filed": "2025-02-10",
+      "asOf": "2025-02-09",
+      "btc": 478740,
+      "method": "aggregate sentence",
+      "accession": "0001193125-25-023183",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525023183/d914889d8k.htm"
+    },
+    {
+      "filed": "2025-02-18",
+      "asOf": "2025-02-17",
+      "btc": 478740,
+      "method": "aggregate sentence",
+      "accession": "0001193125-25-028184",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525028184/d914761d8k.htm"
+    },
+    {
+      "filed": "2025-02-24",
+      "asOf": "2025-02-23",
+      "btc": 499096,
+      "method": "aggregate sentence",
+      "accession": "0000950170-25-025233",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025025233/mstr-20250224.htm"
+    },
+    {
+      "filed": "2025-03-03",
+      "asOf": "2025-03-02",
+      "btc": 499096,
+      "method": "aggregate sentence",
+      "accession": "0000950170-25-030406",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025030406/mstr-20250303.htm"
+    },
+    {
+      "filed": "2025-03-10",
+      "asOf": "2025-03-09",
+      "btc": 499096,
+      "method": "aggregate sentence",
+      "accession": "0001193125-25-050411",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525050411/d872184d8k.htm"
+    },
+    {
+      "filed": "2025-03-17",
+      "asOf": "2025-03-16",
+      "btc": 499226,
+      "method": "aggregate sentence",
+      "accession": "0000950170-25-039835",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025039835/mstr-20250317.htm"
+    },
+    {
+      "filed": "2025-03-24",
+      "asOf": "2025-03-23",
+      "btc": 506137,
+      "method": "aggregate sentence",
+      "accession": "0000950170-25-043494",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025043494/mstr-20250324.htm"
+    },
+    {
+      "filed": "2025-03-31",
+      "asOf": "2025-03-30",
+      "btc": 528185,
+      "method": "table",
+      "accession": "0000950170-25-047219",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025047219/mstr-20250331.htm"
+    },
+    {
+      "filed": "2025-04-07",
+      "asOf": "2025-03-31",
+      "btc": 528185,
+      "method": "table",
+      "accession": "0001193125-25-073989",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525073989/d938485d8k.htm"
+    },
+    {
+      "filed": "2025-04-14",
+      "asOf": "2025-04-13",
+      "btc": 531644,
+      "method": "table",
+      "accession": "0000950170-25-053501",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025053501/mstr-20250331.htm"
+    },
+    {
+      "filed": "2025-04-21",
+      "asOf": "2025-04-20",
+      "btc": 538200,
+      "method": "table",
+      "accession": "0000950170-25-056007",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025056007/mstr-20250331.htm"
+    },
+    {
+      "filed": "2025-04-28",
+      "asOf": "2025-04-27",
+      "btc": 553555,
+      "method": "table",
+      "accession": "0000950170-25-058962",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025058962/mstr-20250331.htm"
+    },
+    {
+      "filed": "2025-05-05",
+      "asOf": "2025-05-04",
+      "btc": 555450,
+      "method": "table",
+      "accession": "0000950170-25-063168",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025063168/mstr-20250331.htm"
+    },
+    {
+      "filed": "2025-05-12",
+      "asOf": "2025-05-11",
+      "btc": 568840,
+      "method": "table",
+      "accession": "0000950170-25-068580",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025068580/mstr-20250331.htm"
+    },
+    {
+      "filed": "2025-05-19",
+      "asOf": "2025-05-18",
+      "btc": 576230,
+      "method": "table",
+      "accession": "0000950170-25-073962",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025073962/mstr-20250331.htm"
+    },
+    {
+      "filed": "2025-06-02",
+      "asOf": "2025-06-01",
+      "btc": 580955,
+      "method": "table",
+      "accession": "0000950170-25-080022",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025080022/mstr-20250331.htm"
+    },
+    {
+      "filed": "2025-06-09",
+      "asOf": "2025-06-08",
+      "btc": 582000,
+      "method": "table",
+      "accession": "0000950170-25-083448",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025083448/mstr-20250331.htm"
+    },
+    {
+      "filed": "2025-06-16",
+      "asOf": "2025-06-15",
+      "btc": 592100,
+      "method": "table",
+      "accession": "0000950170-25-086545",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025086545/mstr-20250616.htm"
+    },
+    {
+      "filed": "2025-06-23",
+      "asOf": "2025-06-22",
+      "btc": 592345,
+      "method": "table",
+      "accession": "0000950170-25-088711",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025088711/mstr-20250616.htm"
+    },
+    {
+      "filed": "2025-06-30",
+      "asOf": "2025-06-29",
+      "btc": 597325,
+      "method": "table",
+      "accession": "0000950170-25-091211",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025091211/mstr-20250616.htm"
+    },
+    {
+      "filed": "2025-07-07",
+      "asOf": "2025-06-30",
+      "btc": 597325,
+      "method": "table",
+      "accession": "0000950170-25-094137",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025094137/mstr-20250707.htm"
+    },
+    {
+      "filed": "2025-07-14",
+      "asOf": "2025-07-13",
+      "btc": 601550,
+      "method": "table",
+      "accession": "0000950170-25-095461",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025095461/mstr-20250714.htm"
+    },
+    {
+      "filed": "2025-07-21",
+      "asOf": "2025-07-20",
+      "btc": 607770,
+      "method": "table",
+      "accession": "0000950170-25-097081",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025097081/mstr-20250616.htm"
+    },
+    {
+      "filed": "2025-07-28",
+      "asOf": "2025-07-27",
+      "btc": 607770,
+      "method": "table",
+      "accession": "0000950170-25-098938",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025098938/mstr-20250616.htm"
+    },
+    {
+      "filed": "2025-08-04",
+      "asOf": "2025-08-03",
+      "btc": 628791,
+      "method": "table",
+      "accession": "0000950170-25-101634",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025101634/mstr-20250804.htm"
+    },
+    {
+      "filed": "2025-08-11",
+      "asOf": "2025-08-10",
+      "btc": 628946,
+      "method": "table",
+      "accession": "0000950170-25-106241",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025106241/mstr-20250804.htm"
+    },
+    {
+      "filed": "2025-08-18",
+      "asOf": "2025-08-17",
+      "btc": 629376,
+      "method": "table",
+      "accession": "0000950170-25-109566",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025109566/mstr-20250818.htm"
+    },
+    {
+      "filed": "2025-08-25",
+      "asOf": "2025-08-24",
+      "btc": 632457,
+      "method": "table",
+      "accession": "0000950170-25-111093",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025111093/mstr-20250818.htm"
+    },
+    {
+      "filed": "2025-09-02",
+      "asOf": "2025-09-01",
+      "btc": 636505,
+      "method": "table",
+      "accession": "0001050446-25-000008",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000105044625000008/mstr-20250902.htm"
+    },
+    {
+      "filed": "2025-09-08",
+      "asOf": "2025-09-07",
+      "btc": 638460,
+      "method": "table",
+      "accession": "0000950170-25-113360",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000095017025113360/mstr-20250902.htm"
+    },
+    {
+      "filed": "2025-09-15",
+      "asOf": "2025-09-14",
+      "btc": 638985,
+      "method": "table",
+      "accession": "0001193125-25-202827",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525202827/mstr-20250902.htm"
+    },
+    {
+      "filed": "2025-09-22",
+      "asOf": "2025-09-21",
+      "btc": 639835,
+      "method": "table",
+      "accession": "0001193125-25-210048",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525210048/mstr-20250902.htm"
+    },
+    {
+      "filed": "2025-09-29",
+      "asOf": "2025-09-28",
+      "btc": 640031,
+      "method": "table",
+      "accession": "0001193125-25-221772",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525221772/mstr-20250902.htm"
+    },
+    {
+      "filed": "2025-10-06",
+      "asOf": "2025-09-30",
+      "btc": 640031,
+      "method": "table",
+      "accession": "0001193125-25-230977",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525230977/d49048d8k.htm"
+    },
+    {
+      "filed": "2025-10-20",
+      "asOf": "2025-10-19",
+      "btc": 640418,
+      "method": "table",
+      "accession": "0001193125-25-243049",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525243049/mstr-20250902.htm"
+    },
+    {
+      "filed": "2025-10-27",
+      "asOf": "2025-10-26",
+      "btc": 640808,
+      "method": "table",
+      "accession": "0001193125-25-250751",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525250751/mstr-20250902.htm"
+    },
+    {
+      "filed": "2025-11-03",
+      "asOf": "2025-11-02",
+      "btc": 641205,
+      "method": "table",
+      "accession": "0001193125-25-261714",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525261714/mstr-20250902.htm"
+    },
+    {
+      "filed": "2025-11-10",
+      "asOf": "2025-11-09",
+      "btc": 641692,
+      "method": "table",
+      "accession": "0001193125-25-273310",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525273310/mstr-20250902.htm"
+    },
+    {
+      "filed": "2025-11-17",
+      "asOf": "2025-11-16",
+      "btc": 649870,
+      "method": "table",
+      "accession": "0001193125-25-283991",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525283991/mstr-20251117.htm"
+    },
+    {
+      "filed": "2025-12-01",
+      "asOf": "2025-11-30",
+      "btc": 650000,
+      "method": "table",
+      "accession": "0001193125-25-303157",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525303157/d69948d8k.htm"
+    },
+    {
+      "filed": "2025-12-08",
+      "asOf": "2025-12-07",
+      "btc": 660624,
+      "method": "table",
+      "accession": "0001193125-25-310607",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525310607/mstr-20251117.htm"
+    },
+    {
+      "filed": "2025-12-15",
+      "asOf": "2025-12-14",
+      "btc": 671268,
+      "method": "table",
+      "accession": "0001193125-25-318468",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525318468/mstr-20251117.htm"
+    },
+    {
+      "filed": "2025-12-22",
+      "asOf": "2025-12-21",
+      "btc": 671268,
+      "method": "table",
+      "accession": "0001193125-25-327598",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525327598/mstr-20251117.htm"
+    },
+    {
+      "filed": "2025-12-29",
+      "asOf": "2025-12-28",
+      "btc": 672497,
+      "method": "table",
+      "accession": "0001193125-25-332296",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525332296/mstr-20251117.htm"
+    },
+    {
+      "filed": "2026-01-05",
+      "asOf": "2026-01-04",
+      "btc": 673783,
+      "method": "table",
+      "accession": "0001193125-26-001550",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526001550/mstr-20260105.htm"
+    },
+    {
+      "filed": "2026-01-12",
+      "asOf": "2026-01-11",
+      "btc": 687410,
+      "method": "table",
+      "accession": "0001193125-26-009811",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526009811/mstr-20260105.htm"
+    },
+    {
+      "filed": "2026-01-20",
+      "asOf": "2026-01-19",
+      "btc": 709715,
+      "method": "table",
+      "accession": "0001193125-26-016002",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526016002/mstr-20260105.htm"
+    },
+    {
+      "filed": "2026-01-26",
+      "asOf": "2026-01-25",
+      "btc": 712647,
+      "method": "table",
+      "accession": "0001193125-26-021726",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526021726/mstr-20260105.htm"
+    },
+    {
+      "filed": "2026-02-02",
+      "asOf": "2026-02-01",
+      "btc": 713502,
+      "method": "table",
+      "accession": "0001193125-26-032731",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526032731/mstr-20260131.htm"
+    },
+    {
+      "filed": "2026-02-09",
+      "asOf": "2026-02-08",
+      "btc": 714644,
+      "method": "table",
+      "accession": "0001193125-26-041944",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526041944/mstr-20260105.htm"
+    },
+    {
+      "filed": "2026-02-17",
+      "asOf": "2026-02-16",
+      "btc": 717131,
+      "method": "table",
+      "accession": "0001193125-26-053105",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526053105/mstr-20260105.htm"
+    },
+    {
+      "filed": "2026-02-23",
+      "asOf": "2026-02-22",
+      "btc": 717722,
+      "method": "table",
+      "accession": "0001193125-26-062489",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526062489/mstr-20260223.htm"
+    },
+    {
+      "filed": "2026-03-02",
+      "asOf": "2026-03-01",
+      "btc": 720737,
+      "method": "table",
+      "accession": "0001193125-26-084264",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526084264/mstr-20260228.htm"
+    },
+    {
+      "filed": "2026-03-09",
+      "asOf": "2026-03-08",
+      "btc": 738731,
+      "method": "table",
+      "accession": "0001193125-26-097598",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526097598/d122015d8k.htm"
+    },
+    {
+      "filed": "2026-03-16",
+      "asOf": "2026-03-15",
+      "btc": 761068,
+      "method": "table",
+      "accession": "0001193125-26-107263",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526107263/mstr-20260223.htm"
+    },
+    {
+      "filed": "2026-03-23",
+      "asOf": "2026-03-22",
+      "btc": 762099,
+      "method": "table",
+      "accession": "0001193125-26-118584",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526118584/mstr-20260223.htm"
+    },
+    {
+      "filed": "2026-03-30",
+      "asOf": "2026-03-29",
+      "btc": 762099,
+      "method": "holds sentence",
+      "accession": "0001193125-26-130446",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526130446/mstr-20260223.htm"
+    },
+    {
+      "filed": "2026-04-06",
+      "asOf": "2026-04-05",
+      "btc": 766970,
+      "method": "table",
+      "accession": "0001193125-26-142925",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526142925/mstr-20260406.htm"
+    },
+    {
+      "filed": "2026-04-13",
+      "asOf": "2026-04-12",
+      "btc": 780897,
+      "method": "table",
+      "accession": "0001193125-26-152015",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526152015/mstr-20260223.htm"
+    },
+    {
+      "filed": "2026-04-20",
+      "asOf": "2026-04-19",
+      "btc": 815061,
+      "method": "table",
+      "accession": "0001193125-26-162756",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526162756/mstr-20260223.htm"
+    },
+    {
+      "filed": "2026-04-27",
+      "asOf": "2026-04-26",
+      "btc": 818334,
+      "method": "table",
+      "accession": "0001193125-26-178994",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526178994/mstr-20260223.htm"
+    },
+    {
+      "filed": "2026-05-04",
+      "asOf": "2026-05-03",
+      "btc": 818334,
+      "method": "table",
+      "accession": "0001193125-26-202611",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526202611/mstr-20260504.htm"
+    },
+    {
+      "filed": "2026-05-11",
+      "asOf": "2026-05-10",
+      "btc": 818869,
+      "method": "table",
+      "accession": "0001193125-26-215754",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526215754/mstr-20260504.htm"
+    },
+    {
+      "filed": "2026-05-18",
+      "asOf": "2026-05-17",
+      "btc": 843738,
+      "method": "table",
+      "accession": "0001193125-26-227918",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526227918/mstr-20260504.htm"
+    },
+    {
+      "filed": "2026-05-26",
+      "asOf": "2026-05-25",
+      "btc": 843738,
+      "method": "holds sentence",
+      "accession": "0001193125-26-237907",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526237907/mstr-20260526.htm"
+    },
+    {
+      "filed": "2026-06-01",
+      "asOf": "2026-05-31",
+      "btc": 843706,
+      "method": "table",
+      "accession": "0001193125-26-249768",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526249768/mstr-20260530.htm"
+    },
+    {
+      "filed": "2026-06-08",
+      "asOf": "2026-06-07",
+      "btc": 845256,
+      "method": "table",
+      "accession": "0001193125-26-260709",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526260709/mstr-20260504.htm"
+    },
+    {
+      "filed": "2026-06-15",
+      "asOf": "2026-06-14",
+      "btc": 846842,
+      "method": "table",
+      "accession": "0001193125-26-270311",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526270311/mstr-20260504.htm"
+    },
+    {
+      "filed": "2026-06-22",
+      "asOf": "2026-06-21",
+      "btc": 847363,
+      "method": "table",
+      "accession": "0001193125-26-276717",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526276717/mstr-20260504.htm"
+    },
+    {
+      "filed": "2026-06-29",
+      "asOf": "2026-06-28",
+      "btc": 847363,
+      "method": "table",
+      "accession": "0001193125-26-286871",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526286871/mstr-20260629.htm"
+    },
+    {
+      "filed": "2026-07-06",
+      "asOf": "2026-07-05",
+      "btc": 843775,
+      "method": "table",
+      "accession": "0001193125-26-295586",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526295586/mstr-20260706.htm"
+    },
+    {
+      "filed": "2026-07-13",
+      "asOf": "2026-07-12",
+      "btc": 843775,
+      "method": "table",
+      "accession": "0001193125-26-301483",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526301483/mstr-20260713.htm"
+    },
+    {
+      "filed": "2026-07-20",
+      "asOf": "2026-07-19",
+      "btc": 843775,
+      "method": "table",
+      "accession": "0001193125-26-308369",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526308369/mstr-20260720.htm"
+    },
+    {
+      "filed": "2026-07-27",
+      "asOf": "2026-07-26",
+      "btc": 843775,
+      "method": "table",
+      "accession": "0001193125-26-316917",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526316917/mstr-20260727.htm"
+    },
+    {
+      "filed": "2026-08-03",
+      "asOf": "2026-08-02",
+      "btc": 842138,
+      "method": "table",
+      "accession": "0001193125-26-329565",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526329565/mstr-20260803.htm"
+    },
+    {
+      "filed": "2026-08-10",
+      "asOf": "2026-08-09",
+      "btc": 840447,
+      "method": "table",
+      "accession": "0001193125-26-341297",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526341297/mstr-20260810.htm"
+    },
+    {
+      "filed": "2026-08-17",
+      "asOf": "2026-08-16",
+      "btc": 840447,
+      "method": "table",
+      "accession": "0001193125-26-353240",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526353240/mstr-20260817.htm"
+    },
+    {
+      "filed": "2026-08-24",
+      "asOf": "2026-08-23",
+      "btc": 840447,
+      "method": "table",
+      "accession": "0001193125-26-361845",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526361845/mstr-20260824.htm"
+    },
+    {
+      "filed": "2026-08-31",
+      "asOf": "2026-08-30",
+      "btc": 845050,
+      "method": "table",
+      "accession": "0001193125-26-375463",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526375463/mstr-20260831.htm"
+    },
+    {
+      "filed": "2026-09-08",
+      "asOf": "2026-09-07",
+      "btc": 845050,
+      "method": "holds sentence",
+      "accession": "0001193125-26-384402",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526384402/mstr-20260831.htm"
+    },
+    {
+      "filed": "2026-09-14",
+      "asOf": "2026-09-13",
+      "btc": 845050,
+      "method": "holds sentence",
+      "accession": "0001193125-26-389858",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526389858/mstr-20260914.htm"
+    },
+    {
+      "filed": "2026-09-21",
+      "asOf": "2026-09-20",
+      "btc": 846000,
+      "method": "table",
+      "accession": "0001193125-26-396093",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526396093/mstr-20260914.htm"
+    },
+    {
+      "filed": "2026-09-28",
+      "asOf": "2026-09-27",
+      "btc": 847666,
+      "method": "table",
+      "accession": "0001193125-26-403417",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526403417/mstr-20260914.htm"
+    },
+    {
+      "filed": "2026-10-05",
+      "asOf": "2026-10-04",
+      "btc": 848000,
+      "method": "table",
+      "accession": "0001193125-26-413164",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526413164/mstr-20261005.htm"
+    },
+    {
+      "filed": "2026-10-19",
+      "asOf": "2026-10-18",
+      "btc": 848517,
+      "method": "table",
+      "accession": "0001193125-26-424688",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526424688/mstr-20261019.htm"
+    },
+    {
+      "filed": "2026-10-26",
+      "asOf": "2026-10-25",
+      "btc": 848517,
+      "method": "holds sentence",
+      "accession": "0001193125-26-431146",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526431146/mstr-20261026.htm"
+    },
+    {
+      "filed": "2026-11-02",
+      "asOf": "2026-11-01",
+      "btc": 849327,
+      "method": "table",
+      "accession": "0001193125-26-442707",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526442707/mstr-20261102.htm"
+    },
+    {
+      "filed": "2026-11-09",
+      "asOf": "2026-11-08",
+      "btc": 850364,
+      "method": "table",
+      "accession": "0001193125-26-452693",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526452693/mstr-20261109.htm"
+    },
+    {
+      "filed": "2026-11-16",
+      "asOf": "2026-11-15",
+      "btc": 850849,
+      "method": "table",
+      "accession": "0001193125-26-462151",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526462151/mstr-20261116.htm"
+    },
+    {
+      "filed": "2026-11-23",
+      "asOf": "2026-11-22",
+      "btc": 851305,
+      "method": "table",
+      "accession": "0001193125-26-470961",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526470961/mstr-20261123.htm"
+    },
+    {
+      "filed": "2026-11-30",
+      "asOf": "2026-11-29",
+      "btc": 852500,
+      "method": "table",
+      "accession": "0001193125-26-480940",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm"
+    },
+    {
+      "filed": "2026-12-07",
+      "asOf": "2026-12-06",
+      "btc": 853000,
+      "method": "table",
+      "accession": "0001193125-26-488929",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526488929/mstr-20261207.htm"
+    },
+    {
+      "filed": "2026-12-14",
+      "asOf": "2026-12-13",
+      "btc": 853500,
+      "method": "table",
+      "accession": "0001193125-26-495265",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526495265/mstr-20261214.htm"
+    },
+    {
+      "filed": "2026-12-21",
+      "asOf": "2026-12-20",
+      "btc": 855000,
+      "method": "table",
+      "accession": "0001193125-26-504333",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526504333/mstr-20261221.htm"
+    },
+    {
+      "filed": "2026-12-28",
+      "asOf": "2026-12-27",
+      "btc": 855000,
+      "method": "table",
+      "accession": "0001193125-26-509243",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm"
+    }
+  ]
+}

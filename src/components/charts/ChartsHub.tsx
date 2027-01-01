@@ -400,6 +400,70 @@ function parseEtfFlows(json: unknown): Omit<TileLive, "status"> | null {
   };
 }
 
+function parseCreditYield(json: unknown): Omit<TileLive, "status"> | null {
+  const data = json as {
+    ok?: boolean;
+    curve?: { latest?: { date?: string; value?: number }; points?: Array<{ date: string; value: number }> };
+  };
+  const latest = data?.curve?.latest;
+  if (!data?.ok || latest?.value == null || !Number.isFinite(latest.value)) return null;
+  const spark = (data.curve?.points ?? [])
+    .filter((p) => p.date >= "2018-01-01")
+    .map((p, i) => ({ t: i, v: p.value }));
+  return {
+    headline: latest.value.toFixed(2),
+    secondary: `10y minus 2y · ${latest.date} · FRED T10Y2Y`,
+    spark,
+    sparkColor: "#7dd3fc",
+  };
+}
+
+function parseStrategyDisclosures(json: unknown): Omit<TileLive, "status"> | null {
+  const data = json as { ok?: boolean; statedAmountUsd?: number; statedAmountSource?: { filed?: string } };
+  if (!data?.ok || data.statedAmountUsd !== 100) return null;
+  return {
+    headline: "US$100",
+    secondary: `STRC stated amount · 10-Q filed ${data.statedAmountSource?.filed ?? "see page"} · prices not published`,
+    isLive: false,
+    storedTo: data.statedAmountSource?.filed ?? null,
+  };
+}
+
+function parseStrategyHoldings(json: unknown): Omit<TileLive, "status"> | null {
+  const data = json as {
+    ok?: boolean;
+    latestStrategy?: { btc?: number; asOf?: string };
+    strategy?: Array<{ btc: number }>;
+  };
+  const btc = data?.latestStrategy?.btc;
+  if (!data?.ok || btc == null || !Number.isFinite(btc)) return null;
+  return {
+    headline: `${Math.round(btc).toLocaleString("en-AU")} BTC`,
+    secondary: `Strategy holdings · ${data.latestStrategy?.asOf ?? ""} · SEC 8-K`,
+    spark: (data.strategy ?? []).slice(-72).map((p, i) => ({ t: i, v: p.btc })),
+    sparkColor: "#f7931a",
+  };
+}
+
+function parseAdoption(json: unknown): Omit<TileLive, "status"> | null {
+  const data = json as {
+    ok?: boolean;
+    funds?: Array<{ points?: Array<{ asOf: string; btc: number }> }>;
+    latestStrategy?: { btc?: number; asOf?: string };
+  };
+  if (!data?.ok || !data.funds?.length || data.latestStrategy?.btc == null) return null;
+  const dates = data.funds[0]?.points?.map((p) => p.asOf) ?? [];
+  const last = dates.filter((d) => data.funds!.every((f) => f.points?.some((p) => p.asOf === d))).sort().at(-1);
+  if (!last) return null;
+  const etf = data.funds.reduce((sum, f) => sum + (f.points?.find((p) => p.asOf === last)?.btc ?? 0), 0);
+  return {
+    headline: `${Math.round(etf).toLocaleString("en-AU")} BTC`,
+    secondary: `Included ETF filings · ${last} · Strategy shown on the page`,
+    spark: (data.funds[0]?.points ?? []).map((p, i) => ({ t: i, v: p.btc })),
+    sparkColor: "#60a5fa",
+  };
+}
+
 function parseCommodities(json: unknown): Omit<TileLive, "status"> | null {
   const p = json as CommodityTilePayload;
   if (!p?.ok || !Array.isArray(p.lines) || p.lines.length < 2) return null;
@@ -508,6 +572,22 @@ const CATEGORIES: Category[] = [
         parse: parseGlobalLiquidity,
       },
       {
+        id: "liquidity-m2",
+        href: "/charts/liquidity-m2",
+        title: "Liquidity and US M2",
+        subtitle: "US net liquidity, Fed plus ECB, and US M2",
+        endpoint: "/api/global-liquidity",
+        parse: parseGlobalLiquidity,
+      },
+      {
+        id: "credit-yield-curve",
+        href: "/charts/credit-yield-curve",
+        title: "Yield curve and credit stress",
+        subtitle: "10-year minus 2-year spread, and OFR credit stress",
+        endpoint: "/api/credit-yield-curve",
+        parse: parseCreditYield,
+      },
+      {
         id: "commodities",
         href: "/charts/commodities",
         title: "Commodity charts",
@@ -549,6 +629,30 @@ const CATEGORIES: Category[] = [
         title: "BTC cycle map",
         endpoint: "/api/btc-200w-ma",
         parse: parseBtcCycleMap,
+      },
+      {
+        id: "strc-strd",
+        href: "/charts/strc-strd",
+        title: "STRC and STRD",
+        subtitle: "US$100 stated amount. Prices not published.",
+        endpoint: "/api/strategy-disclosures",
+        parse: parseStrategyDisclosures,
+      },
+      {
+        id: "mstr-mnav",
+        href: "/charts/mstr-mnav",
+        title: "MSTR holdings",
+        subtitle: "Strategy bitcoin from SEC 8-K filings. mNAV needs licensed prices.",
+        endpoint: "/api/btc-adoption",
+        parse: parseStrategyHoldings,
+      },
+      {
+        id: "btc-adoption",
+        href: "/charts/btc-adoption",
+        title: "Bitcoin holdings from SEC filings",
+        subtitle: "Strategy and selected spot ETFs. Scenarios, not forecasts.",
+        endpoint: "/api/btc-adoption",
+        parse: parseAdoption,
       },
     ],
   },
