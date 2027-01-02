@@ -27,7 +27,7 @@ export const CYCLE_BOTTOMS: ReadonlyArray<CycleExtremeRow> = [
   { title: "Cycle bottom", detail: "Wed 14 Jan 2015" },
   { title: "Cycle bottom", detail: "Sat 15 Dec 2018" },
   { title: "Cycle bottom", detail: "Mon 21 Nov 2022" },
-  { title: "Current bottom", detail: "Wed 1 Jul 2026" },
+  { title: "Current bottom", detail: "Sat 5 Dec 2026" },
 ];
 
 export const CYCLE_EXTREMES_DISCLAIMER =

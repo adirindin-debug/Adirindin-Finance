@@ -291,6 +291,13 @@ export function GlobalLiquidityPanel() {
       <div className="flex flex-wrap items-center gap-2">
         {data?.stored ? <StoredCopyTag to={data.storedTo} /> : data ? <DeskTag kind="live" /> : null}
         {data?.lastObs?.WALCL ? <span className="text-[11px] text-muted">Fed data to {fmtStoredDate(data.lastObs.WALCL)}</span> : null}
+        {data?.lastObs?.M2SL ? <span className="text-[11px] text-muted">M2 to {fmtStoredDate(data.lastObs.M2SL)}</span> : null}
+        {data?.stored ? (
+          <span className="text-[11px] text-muted">
+            Stored copy as of {fmtStoredDate(data.storedTo)}
+            {data.storedSeries?.length ? ` · ${data.storedSeries.join(", ")}` : ""}
+          </span>
+        ) : null}
       </div>
 
       {L && (
@@ -454,7 +461,7 @@ export function GlobalLiquidityPanel() {
         assets − Treasury account − reverse repo. Fed and ECB lines start Dec 2002, US M2 Jan 1959. Growth rates and US$
         conversion are our calculations.
       </p>
-      <p className="text-xs font-medium text-foreground/80">Context, not a timing signal.</p>
+      <p className="text-xs font-medium text-foreground/80">Context, not a timing signal. General information only, not financial advice.</p>
 
       <details className="rounded-lg border border-border/70 bg-card p-3 text-xs">
         <summary className="cursor-pointer font-medium text-accent">Sources and credits</summary>

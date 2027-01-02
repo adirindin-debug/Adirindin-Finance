@@ -262,6 +262,28 @@ function median(xs: number[]): number | null {
   return s.length % 2 ? s[m]! : (s[m - 1]! + s[m]!) / 2;
 }
 
+/** Last calendar day of a YYYY-MM month. */
+function monthEndDate(ym: string): string {
+  const [y, m] = ym.split("-").map(Number) as [number, number];
+  const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  return `${ym}-${String(last).padStart(2, "0")}`;
+}
+
+/** q is 0-based (0 = Q1). */
+function quarterEndDate(year: number, q: number): string {
+  const m = (q + 1) * 3;
+  return monthEndDate(`${year}-${String(m).padStart(2, "0")}`);
+}
+
+/**
+ * A period is in progress only while its last calendar day is still ahead of
+ * the latest close. Once the month-end close is in, drop "so far" even if the
+ * market clock has not yet rolled to the next month.
+ */
+function periodStillOpen(lastDate: string, periodEnd: string): boolean {
+  return lastDate < periodEnd;
+}
+
 function prevMonthKey(key: string): string {
   const [y, m] = key.split("-").map(Number) as [number, number];
   return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`;
@@ -289,7 +311,7 @@ export function buildGrid(series: SeasonSeries, period: SeasonPeriod): SeasonGri
         col: m - 1,
         label: `${MONTH_LABELS[m - 1]} ${y}`,
         ret,
-        inProgress: key === series.currentMonth,
+        inProgress: key === series.currentMonth && periodStillOpen(series.lastDate, monthEndDate(key)),
         endDate: date,
         close,
         prevDate: prev?.[1] ?? null,
@@ -318,7 +340,7 @@ export function buildGrid(series: SeasonSeries, period: SeasonPeriod): SeasonGri
         col: v.q,
         label: `${QUARTER_LABELS[v.q]} ${v.y}`,
         ret,
-        inProgress: k === curK,
+        inProgress: k === curK && periodStillOpen(series.lastDate, quarterEndDate(v.y, v.q)),
         endDate: v.date,
         close: v.close,
         prevDate: prevComplete ? prev!.date : null,
@@ -348,7 +370,7 @@ export function buildGrid(series: SeasonSeries, period: SeasonPeriod): SeasonGri
         col: 0,
         label: String(y),
         ret,
-        inProgress: y === cy,
+        inProgress: y === cy && periodStillOpen(series.lastDate, `${y}-12-31`),
         endDate: v.date,
         close: v.close,
         prevDate: prevComplete ? prev!.date : null,

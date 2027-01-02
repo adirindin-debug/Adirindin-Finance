@@ -116,6 +116,31 @@ function tagFor(
   }
 }
 
+/** Trailing average window for the OFR volatility percentile (about one month of sessions). */
+export const VOL_SMOOTH = 21;
+
+/**
+ * Replace each day's raw 5-year OFR volatility percentile with a trailing
+ * VOL_SMOOTH-session average (no look-ahead). Matches the detail page default.
+ */
+export function smoothVolPercentile(rows: EqRow[], window = VOL_SMOOTH): EqRow[] {
+  return rows.map((r, i, arr) => {
+    if (r[3] == null) return r;
+    let sum = 0;
+    let n = 0;
+    for (let k = Math.max(0, i - window + 1); k <= i; k++) {
+      const v = arr[k]![3];
+      if (v != null) {
+        sum += v;
+        n++;
+      }
+    }
+    const out = [...r] as EqRow;
+    out[3] = n ? Math.round((sum / n) * 10) / 10 : null;
+    return out;
+  });
+}
+
 /** Running ATH, drawdown, phase, Repair flag and tilt for every day. */
 export function enrich(rows: EqRow[]): EqPoint[] {
   const out: EqPoint[] = [];

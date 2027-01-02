@@ -12,6 +12,8 @@ type StripState = {
   btcPrice: number | null;
   drawdownPct: number | null;
   ath: number | null;
+  athDate: string | null;
+  athSource?: string;
   daysSinceHalving: number | null;
   daysUntilNextHalving: number | null;
   source?: string;
@@ -58,12 +60,21 @@ type ApiPayload = {
   btcPrice: number | null;
   drawdownPct: number | null;
   ath: number | null;
+  athDate?: string | null;
+  athSource?: string;
   daysSinceHalving: number | null;
   daysUntilNextHalving: number | null;
   source?: string;
   error?: string;
   note?: string;
 };
+
+function fmtAthDate(iso: string | null | undefined): string {
+  if (!iso) return "";
+  const [y, m, d] = iso.split("-").map(Number) as [number, number, number];
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return `${d} ${months[(m ?? 1) - 1]} ${y}`;
+}
 
 async function loadStrip(signal: AbortSignal): Promise<ApiPayload> {
   const r = await fetch("/api/btc-info", { signal, cache: "no-store" });
@@ -82,6 +93,7 @@ export function MarketStrip() {
     btcPrice: null,
     drawdownPct: null,
     ath: null,
+    athDate: null,
     daysSinceHalving: null,
     daysUntilNextHalving: null,
   });
@@ -99,7 +111,7 @@ export function MarketStrip() {
   useEffect(() => {
     let cancelled = false;
     const ac = new AbortController();
-    const hardStop = setTimeout(() => ac.abort(), 20_000);
+    const hardStop = setTimeout(() => ac.abort(), 28_000);
 
     (async () => {
       let lastErr: unknown = null;
@@ -115,6 +127,8 @@ export function MarketStrip() {
             btcPrice: data.btcPrice,
             drawdownPct: data.drawdownPct,
             ath: data.ath,
+            athDate: data.athDate ?? null,
+            athSource: data.athSource,
             daysSinceHalving: data.daysSinceHalving ?? daysSinceHalving(),
             daysUntilNextHalving:
               data.daysUntilNextHalving ?? daysUntilNextHalving(),
@@ -187,8 +201,8 @@ export function MarketStrip() {
             : "—",
       hint:
         state.ath != null
-          ? `vs ~1y+ daily ATH ${fmtUsd(state.ath)}`
-          : "From available daily history",
+          ? `vs daily close ATH ${fmtUsd(state.ath)}${state.athDate ? ` on ${fmtAthDate(state.athDate)}` : ""}`
+          : "From full daily close history",
     },
     {
       label: "Days since halving",
@@ -219,7 +233,9 @@ export function MarketStrip() {
         </p>
       )}
       <p className="mt-2 text-xs text-muted">
-        BTC price: Coinbase (Yahoo Finance backup). Drawdown uses recent daily closes. Halving dates are estimates.
+        BTC price: Coinbase (Yahoo Finance backup). Drawdown uses the all-time high of daily closes
+        {state.athSource ? ` (${state.athSource})` : " from the full daily close history"}. Halving dates are estimates.
+        General information only, not financial advice.
       </p>
     </section>
   );
