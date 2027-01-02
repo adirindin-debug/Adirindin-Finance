@@ -19,8 +19,8 @@ export default function ChartsPage() {
       </h1>
       <p className="mt-3 max-w-2xl text-sm text-muted">
         Live snapshots of public sentiment, crypto market, and macro charts.
-        Tap a tile for the full interactive view. New pages cover Strategy filing facts,
-        liquidity and US M2, the yield curve, and bitcoin holdings from SEC filings.
+        Tap a tile for the full interactive view. Pages cover digital credit filing facts,
+        liquidity and US M2, the yield curve, and companies and ETF bitcoin holdings.
       </p>
 
       <MobileTilesCaption />

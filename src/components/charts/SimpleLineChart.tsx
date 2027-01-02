@@ -10,6 +10,7 @@ export type ChartSeries = {
   color: string;
   points: ChartPoint[];
   dashed?: boolean;
+  step?: boolean;
 };
 
 type Props = {
@@ -128,7 +129,16 @@ export function SimpleLineChart({
         {series.map((s) => {
           if (s.points.length < 2) return null;
           const d = s.points
-            .map((p, i) => `${i === 0 ? "M" : "L"}${chart.xOf(p.t).toFixed(1)} ${chart.yOf(p.v).toFixed(1)}`)
+            .map((p, i) => {
+              const x = chart.xOf(p.t).toFixed(1);
+              const y = chart.yOf(p.v).toFixed(1);
+              if (i === 0) return `M${x} ${y}`;
+              if (s.step) {
+                const prevY = chart.yOf(s.points[i - 1]!.v).toFixed(1);
+                return `L${x} ${prevY} L${x} ${y}`;
+              }
+              return `L${x} ${y}`;
+            })
             .join(" ");
           return (
             <path

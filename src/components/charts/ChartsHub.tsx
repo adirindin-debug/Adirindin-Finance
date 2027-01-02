@@ -423,49 +423,32 @@ function parseCreditYield(json: unknown): Omit<TileLive, "status"> | null {
   };
 }
 
-function parseStrategyDisclosures(json: unknown): Omit<TileLive, "status"> | null {
-  const data = json as { ok?: boolean; statedAmountUsd?: number; statedAmountSource?: { filed?: string } };
-  if (!data?.ok || data.statedAmountUsd !== 100) return null;
+function parseDigitalCredit(json: unknown): Omit<TileLive, "status"> | null {
+  const data = json as {
+    ok?: boolean;
+    snapshot?: { strategy?: { products?: Array<{ ticker: string; dividendRate: number }> } };
+  };
+  const strc = data?.snapshot?.strategy?.products?.find((p) => p.ticker === "STRC");
+  if (!data?.ok || strc?.dividendRate == null) return null;
   return {
-    headline: "US$100",
-    secondary: `STRC stated amount · 10-Q filed ${data.statedAmountSource?.filed ?? "see page"} · prices not published`,
+    headline: `${(strc.dividendRate * 100).toFixed(2)}%`,
+    secondary: "STRC dividend rate · filing facts · prices only if entered",
     isLive: false,
-    storedTo: data.statedAmountSource?.filed ?? null,
   };
 }
 
-function parseStrategyHoldings(json: unknown): Omit<TileLive, "status"> | null {
+function parseBitcoinHoldings(json: unknown): Omit<TileLive, "status"> | null {
   const data = json as {
     ok?: boolean;
-    latestStrategy?: { btc?: number; asOf?: string };
-    strategy?: Array<{ btc: number }>;
+    strategy?: Array<{ btc: number; asOf: string }>;
   };
-  const btc = data?.latestStrategy?.btc;
-  if (!data?.ok || btc == null || !Number.isFinite(btc)) return null;
+  const latest = data?.strategy?.at(-1);
+  if (!data?.ok || latest?.btc == null) return null;
   return {
-    headline: `${Math.round(btc).toLocaleString("en-AU")} BTC`,
-    secondary: `Strategy holdings · ${data.latestStrategy?.asOf ?? ""} · SEC 8-K`,
+    headline: `${Math.round(latest.btc).toLocaleString("en-AU")} BTC`,
+    secondary: `Strategy holdings · ${latest.asOf} · SEC 8-K`,
     spark: (data.strategy ?? []).slice(-72).map((p, i) => ({ t: i, v: p.btc })),
     sparkColor: "#f7931a",
-  };
-}
-
-function parseAdoption(json: unknown): Omit<TileLive, "status"> | null {
-  const data = json as {
-    ok?: boolean;
-    funds?: Array<{ points?: Array<{ asOf: string; btc: number }> }>;
-    latestStrategy?: { btc?: number; asOf?: string };
-  };
-  if (!data?.ok || !data.funds?.length || data.latestStrategy?.btc == null) return null;
-  const dates = data.funds[0]?.points?.map((p) => p.asOf) ?? [];
-  const last = dates.filter((d) => data.funds!.every((f) => f.points?.some((p) => p.asOf === d))).sort().at(-1);
-  if (!last) return null;
-  const etf = data.funds.reduce((sum, f) => sum + (f.points?.find((p) => p.asOf === last)?.btc ?? 0), 0);
-  return {
-    headline: `${Math.round(etf).toLocaleString("en-AU")} BTC`,
-    secondary: `Included ETF filings · ${last} · Strategy shown on the page`,
-    spark: (data.funds[0]?.points ?? []).map((p, i) => ({ t: i, v: p.btc })),
-    sparkColor: "#60a5fa",
   };
 }
 
@@ -636,28 +619,20 @@ const CATEGORIES: Category[] = [
         parse: parseBtcCycleMap,
       },
       {
-        id: "strc-strd",
-        href: "/charts/strc-strd",
-        title: "STRC and STRD",
-        subtitle: "US$100 stated amount. Prices not published.",
-        endpoint: "/api/strategy-disclosures",
-        parse: parseStrategyDisclosures,
+        id: "digital-credit",
+        href: "/charts/digital-credit",
+        title: "Digital credit",
+        subtitle: "Strategy and Strive preferreds. Filing facts and coverage scenarios.",
+        endpoint: "/api/digital-credit",
+        parse: parseDigitalCredit,
       },
       {
-        id: "mstr-mnav",
-        href: "/charts/mstr-mnav",
-        title: "MSTR holdings",
-        subtitle: "Strategy bitcoin from SEC 8-K filings. mNAV needs licensed prices.",
-        endpoint: "/api/btc-adoption",
-        parse: parseStrategyHoldings,
-      },
-      {
-        id: "btc-adoption",
-        href: "/charts/btc-adoption",
-        title: "Bitcoin holdings from SEC filings",
-        subtitle: "Strategy and selected spot ETFs. Scenarios, not forecasts.",
-        endpoint: "/api/btc-adoption",
-        parse: parseAdoption,
+        id: "bitcoin-holdings",
+        href: "/charts/bitcoin-holdings",
+        title: "Companies and ETF bitcoin holdings",
+        subtitle: "Public companies, Strategy and spot ETFs from filings.",
+        endpoint: "/api/bitcoin-holdings",
+        parse: parseBitcoinHoldings,
       },
     ],
   },

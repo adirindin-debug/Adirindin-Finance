@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   typescript: { ignoreBuildErrors: true },
   async redirects() {
     return [
+      { source: "/charts/strc-strd", destination: "/charts/digital-credit", permanent: true },
+      { source: "/charts/btc-adoption", destination: "/charts/bitcoin-holdings", permanent: true },
+      { source: "/charts/mstr-mnav", destination: "/charts/bitcoin-holdings", permanent: true },
       { source: "/dashboard", destination: "/cycles", permanent: true },
       { source: "/approach", destination: "/research", permanent: true },
       { source: "/tools/risk-sentiment", destination: "/tools/market-sentiment", permanent: true },

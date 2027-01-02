@@ -1,0 +1,5 @@
+{
+  "_note": "Owner-maintained closes for Strategy and Strive preferred stocks. Leave closes empty until a close can be cited. Do not paste Yahoo, Stooq, Nasdaq, Cboe, Tiingo or other vendor quotes. Each close needs date (YYYY-MM-DD), ticker, close, currency, and a sourceNote naming where the owner read the close. The page labels these as entered by the owner. Educational only. NFA.",
+  "updated": null,
+  "closes": []
+}

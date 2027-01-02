@@ -1,0 +1,288 @@
+{
+  "_note": "Public-company bitcoin holdings from primary disclosures. Figures are copied from the cited filing or issuer notice. Nothing here is estimated. Hut 8 consolidated holdings include American Bitcoin; the company total uses Hut 8 excluding American Bitcoin plus American Bitcoin, not both consolidated figures. Galaxy's figure is gross and includes borrowed and collateral bitcoin. Coinbase excludes bitcoin held as collateral with an obligation to return it, and excludes customer assets. GameStop reported zero bitcoin at 31 October 2026 and is omitted from the holder list. Educational only. NFA.",
+  "built": "2027-01-02",
+  "companies": [
+    {
+      "id": "mstr",
+      "name": "Strategy",
+      "ticker": "MSTR",
+      "btc": 855000,
+      "asOf": "2026-12-27",
+      "filed": "2026-12-28",
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm",
+      "note": "Aggregate bitcoin holdings.",
+      "includeInTotal": true,
+      "points": []
+    },
+    {
+      "id": "asst",
+      "name": "Strive",
+      "ticker": "ASST",
+      "btc": 44444,
+      "asOf": "2026-12-24",
+      "filed": "2026-12-28",
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1920406/000162828026081212/asst-20261228.htm",
+      "note": "Bitcoin held. Strive also held 505,000 shares of Strategy STRC, which are not counted as bitcoin.",
+      "includeInTotal": true,
+      "points": [
+        { "asOf": "2026-09-30", "btc": 28000, "url": "https://www.sec.gov/Archives/edgar/data/1920406/000162828026071332/asst-20260930.htm" },
+        { "asOf": "2026-12-24", "btc": 44444, "url": "https://www.sec.gov/Archives/edgar/data/1920406/000162828026081212/asst-20261228.htm" }
+      ]
+    },
+    {
+      "id": "metaplanet",
+      "name": "Metaplanet",
+      "ticker": "3350",
+      "btc": 44000,
+      "asOf": "2026-09-30",
+      "filed": "2026-10-05",
+      "form": "Issuer notice",
+      "url": "https://metaplanet.jp/disclosure-pdf/140120261005546274.pdf",
+      "note": "Group total bitcoin holdings. A 2 December 2026 notice says 2,100 BTC were contributed to Superplanet on 1 December 2026. A later single group total was not used.",
+      "includeInTotal": true,
+      "points": [
+        { "asOf": "2025-09-30", "btc": 30823, "url": "https://metaplanet.jp/disclosure-pdf/140120261005546274.pdf" },
+        { "asOf": "2025-12-31", "btc": 35102, "url": "https://metaplanet.jp/disclosure-pdf/140120261005546274.pdf" },
+        { "asOf": "2026-03-31", "btc": 40177, "url": "https://metaplanet.jp/disclosure-pdf/140120261005546274.pdf" },
+        { "asOf": "2026-06-30", "btc": 43000, "url": "https://metaplanet.jp/disclosure-pdf/140120261005546274.pdf" },
+        { "asOf": "2026-09-30", "btc": 44000, "url": "https://metaplanet.jp/disclosure-pdf/140120261005546274.pdf" }
+      ]
+    },
+    {
+      "id": "xxi",
+      "name": "Twenty One Capital",
+      "ticker": "XXI",
+      "btc": 43514,
+      "asOf": "2026-09-30",
+      "filed": "2026-11-13",
+      "form": "10-Q",
+      "url": "https://www.sec.gov/Archives/edgar/data/2070457/000162828026073570/xxi-20260930.htm",
+      "note": "Bitcoin units. About 16,116 BTC were pledged as collateral for convertible notes and remain inside this total.",
+      "includeInTotal": true,
+      "points": [
+        { "asOf": "2025-12-31", "btc": 43515, "url": "https://www.sec.gov/Archives/edgar/data/2070457/000162828026073570/xxi-20260930.htm" },
+        { "asOf": "2026-09-30", "btc": 43514, "url": "https://www.sec.gov/Archives/edgar/data/2070457/000162828026073570/xxi-20260930.htm" }
+      ]
+    },
+    {
+      "id": "mara",
+      "name": "MARA Holdings",
+      "ticker": "MARA",
+      "btc": 34012,
+      "asOf": "2026-09-30",
+      "filed": "2026-11-09",
+      "form": "10-Q",
+      "url": "https://www.sec.gov/Archives/edgar/data/1507605/000150760526000028/mara-20260930.htm",
+      "note": "Total bitcoin holdings, including 19,260 bitcoin loaned or pledged. The 10-Q says 17,477 pledged bitcoin were returned after quarter end when loans were repaid. No later unit count was used.",
+      "includeInTotal": true,
+      "points": [
+        { "asOf": "2025-09-30", "btc": 52850, "url": "https://www.sec.gov/Archives/edgar/data/1507605/000150760526000028/mara-20260930.htm" },
+        { "asOf": "2025-12-31", "btc": 53822, "url": "https://www.sec.gov/Archives/edgar/data/1507605/000150760526000028/mara-20260930.htm" },
+        { "asOf": "2026-03-31", "btc": 35303, "url": "https://www.sec.gov/Archives/edgar/data/1507605/000150760526000028/mara-20260930.htm" },
+        { "asOf": "2026-06-30", "btc": 35577, "url": "https://www.sec.gov/Archives/edgar/data/1507605/000150760526000028/mara-20260930.htm" },
+        { "asOf": "2026-09-30", "btc": 34012, "url": "https://www.sec.gov/Archives/edgar/data/1507605/000150760526000028/mara-20260930.htm" }
+      ]
+    },
+    {
+      "id": "bullish",
+      "name": "Bullish",
+      "ticker": "BLSH",
+      "btc": 19680,
+      "asOf": "2026-09-30",
+      "filed": "2026-11-18",
+      "form": "6-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1872195/000143774926037471/ex_1007397.htm",
+      "note": "The filing states 19.68 thousand BTC units, including wrapped tokens such as cbBTC, wBTC and cirBTC. Shown as 19,680 because the filing reports thousands to two decimals.",
+      "includeInTotal": true,
+      "points": [
+        { "asOf": "2025-12-31", "btc": 18030, "url": "https://www.sec.gov/Archives/edgar/data/1872195/000143774926037471/ex_1007397.htm" },
+        { "asOf": "2026-09-30", "btc": 19680, "url": "https://www.sec.gov/Archives/edgar/data/1872195/000143774926037471/ex_1007397.htm" }
+      ]
+    },
+    {
+      "id": "coin",
+      "name": "Coinbase",
+      "ticker": "COIN",
+      "btc": 18071,
+      "asOf": "2026-09-30",
+      "filed": "2026-10-29",
+      "form": "10-Q",
+      "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/coin-20260930.htm",
+      "note": "17,954 bitcoin held for investment plus 117 bitcoin held for operations. Excludes 11,018 bitcoin held as collateral with an obligation to return it, and excludes customer assets.",
+      "includeInTotal": true,
+      "points": [
+        { "asOf": "2025-12-31", "btc": 15876, "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/coin-20260930.htm" },
+        { "asOf": "2026-09-30", "btc": 18071, "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/coin-20260930.htm" }
+      ]
+    },
+    {
+      "id": "glxy",
+      "name": "Galaxy Digital",
+      "ticker": "GLXY",
+      "btc": 17796,
+      "asOf": "2026-09-30",
+      "filed": "2026-11-09",
+      "form": "10-Q",
+      "url": "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000112/glxy-20260930.htm",
+      "note": "Gross bitcoin holdings. The 10-Q says this balance includes bitcoin borrowed from counterparties and bitcoin deposited as collateral. It is not a net treasury figure.",
+      "includeInTotal": false,
+      "points": [
+        { "asOf": "2025-12-31", "btc": 25723, "url": "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000112/glxy-20260930.htm" },
+        { "asOf": "2026-09-30", "btc": 17796, "url": "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000112/glxy-20260930.htm" }
+      ]
+    },
+    {
+      "id": "clsk",
+      "name": "CleanSpark",
+      "ticker": "CLSK",
+      "btc": 11720,
+      "asOf": "2026-09-30",
+      "filed": "2026-11-24",
+      "form": "10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526476040/clsk-20260930.htm",
+      "note": "Bitcoin held, including 1,665 bitcoin restricted as collateral.",
+      "includeInTotal": true,
+      "points": [
+        { "asOf": "2025-09-30", "btc": 10428, "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526476040/clsk-20260930.htm" },
+        { "asOf": "2026-09-30", "btc": 11720, "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526476040/clsk-20260930.htm" }
+      ]
+    },
+    {
+      "id": "tsla",
+      "name": "Tesla",
+      "ticker": "TSLA",
+      "btc": 11509,
+      "asOf": "2026-09-30",
+      "filed": "2026-10-22",
+      "form": "10-Q",
+      "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+      "note": "The 10-Q says the majority of digital assets were 11,509 units of bitcoin.",
+      "includeInTotal": true,
+      "points": [
+        { "asOf": "2025-12-31", "btc": 11509, "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm" },
+        { "asOf": "2026-09-30", "btc": 11509, "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm" }
+      ]
+    },
+    {
+      "id": "xyz",
+      "name": "Block",
+      "ticker": "XYZ",
+      "btc": 9237,
+      "asOf": "2026-09-30",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "url": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm",
+      "note": "Bitcoin held for long-term investment. The same 10-Q also reports 267 bitcoin held for Cash App operating purposes. Customer bitcoin is excluded. The operating bitcoin is not added here, because the quarterly history table is the investment balance.",
+      "includeInTotal": true,
+      "points": [
+        { "asOf": "2025-12-31", "btc": 8883, "url": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm" },
+        { "asOf": "2026-03-31", "btc": 9032, "url": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm" },
+        { "asOf": "2026-06-30", "btc": 9117, "url": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm" },
+        { "asOf": "2026-09-30", "btc": 9237, "url": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm" }
+      ]
+    },
+    {
+      "id": "hut",
+      "name": "Hut 8, excluding American Bitcoin",
+      "ticker": "HUT",
+      "btc": 8360,
+      "asOf": "2026-09-30",
+      "filed": "2026-11-04",
+      "form": "10-Q",
+      "url": "https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm",
+      "note": "The 10-Q says consolidated holdings were about 16,787 bitcoin, of which about 8,360 were held by Hut 8 and about 8,427 by American Bitcoin. The consolidated figure is not added again.",
+      "includeInTotal": true,
+      "points": [
+        { "asOf": "2026-09-30", "btc": 8360, "url": "https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm" }
+      ]
+    },
+    {
+      "id": "abtc",
+      "name": "American Bitcoin",
+      "ticker": "ABTC",
+      "btc": 8427,
+      "asOf": "2026-09-30",
+      "filed": "2026-11-04",
+      "form": "10-Q",
+      "url": "https://www.sec.gov/Archives/edgar/data/1755953/000119312526447413/abtc-20260930.htm",
+      "note": "Bitcoin held, including bitcoin pledged to Bitmain for miner purchases. Already excluded from the Hut 8 row.",
+      "includeInTotal": true,
+      "points": [
+        { "asOf": "2025-12-31", "btc": 5401, "url": "https://www.sec.gov/Archives/edgar/data/1755953/000119312526447413/abtc-20260930.htm" },
+        { "asOf": "2026-09-30", "btc": 8427, "url": "https://www.sec.gov/Archives/edgar/data/1755953/000119312526447413/abtc-20260930.htm" }
+      ]
+    },
+    {
+      "id": "nxxt",
+      "name": "Next Technology Holding",
+      "ticker": "NXTT",
+      "btc": 4534,
+      "asOf": "2026-12-07",
+      "filed": "2026-12-07",
+      "form": "424B5",
+      "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390026127146/ea0314537-424b5_nexttech.htm",
+      "note": "The prospectus supplement says the company held approximately 4,534 bitcoin as of 7 December 2026, after sales disclosed in November 8-K filings.",
+      "includeInTotal": true,
+      "points": [
+        { "asOf": "2026-09-30", "btc": 5833, "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390026127146/ea0314537-424b5_nexttech.htm" },
+        { "asOf": "2026-11-21", "btc": 5333, "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390026123723/ea0313469-8k_nexttech.htm" },
+        { "asOf": "2026-11-29", "btc": 4534, "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390026125441/ea0314157-8k_nexttech.htm" },
+        { "asOf": "2026-12-07", "btc": 4534, "url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390026127146/ea0314537-424b5_nexttech.htm" }
+      ]
+    },
+    {
+      "id": "naka",
+      "name": "Nakamoto",
+      "ticker": "NAKA",
+      "btc": 4283,
+      "asOf": "2026-09-30",
+      "filed": "2026-11-12",
+      "form": "10-Q",
+      "url": "https://www.sec.gov/Archives/edgar/data/1946573/000162828026073455/naka-20260930.htm",
+      "note": "Bitcoin held, including 3,030 bitcoin pledged as loan collateral. The filing says all of the bitcoin is under the company's control.",
+      "includeInTotal": true,
+      "points": [
+        { "asOf": "2026-09-30", "btc": 4283, "url": "https://www.sec.gov/Archives/edgar/data/1946573/000162828026073455/naka-20260930.htm" }
+      ]
+    },
+    {
+      "id": "djt",
+      "name": "Trump Media and Technology Group",
+      "ticker": "DJT",
+      "btc": 4263.94,
+      "asOf": "2026-09-30",
+      "filed": "2026-11-09",
+      "form": "10-Q",
+      "url": "https://www.sec.gov/Archives/edgar/data/1849635/000143774926035884/djt20260930_10q.htm",
+      "note": "Bitcoin units in the digital-asset holdings table. The same note says 4,260.73 bitcoin served as convertible-note collateral, and that 11,385.20 bitcoin were pledged for an option strategy. The pledged option collateral is not added on top of the holdings-table figure.",
+      "includeInTotal": true,
+      "points": [
+        { "asOf": "2025-12-31", "btc": 9542.16, "url": "https://www.sec.gov/Archives/edgar/data/1849635/000143774926035884/djt20260930_10q.htm" },
+        { "asOf": "2026-09-30", "btc": 4263.94, "url": "https://www.sec.gov/Archives/edgar/data/1849635/000143774926035884/djt20260930_10q.htm" }
+      ]
+    },
+    {
+      "id": "riot",
+      "name": "Riot Platforms",
+      "ticker": "RIOT",
+      "btc": 2418,
+      "asOf": "2026-09-30",
+      "filed": "2026-11-04",
+      "form": "10-Q",
+      "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm",
+      "note": "Bitcoin held after sales during 2026.",
+      "includeInTotal": true,
+      "points": [
+        { "asOf": "2026-01-01", "btc": 18005, "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm" },
+        { "asOf": "2026-09-30", "btc": 2418, "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm" }
+      ]
+    }
+  ],
+  "omitted": [
+    { "name": "GameStop", "reason": "Form 10-Q for the quarter ended 31 October 2026 reports zero bitcoin and no digital-asset receivable remaining." },
+    { "name": "Cipher Digital", "reason": "Held about 310 bitcoin at 30 September 2026, below the tracked list. Figure is in the Form 10-Q if a later refresh adds smaller holders." },
+    { "name": "Bitdeer", "reason": "Monthly 6-K updates report small and changing balances. Not added to this snapshot." }
+  ]
+}
